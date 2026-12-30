@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 import type {
   AboutPageContent,
   AcademicProgram,
@@ -49,6 +49,21 @@ export const apiClient = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
+});
+
+// Every API endpoint returns a JSON object or array. On static hosting with an SPA
+// catch-all, a missing API route instead answers 200 with index.html, which axios
+// hands back as a string. Reject it so it is handled as "server unavailable".
+apiClient.interceptors.response.use((response) => {
+  if (typeof response.data !== "object" || response.data === null) {
+    throw new AxiosError(
+      "The API returned an unexpected non-JSON response.",
+      AxiosError.ERR_BAD_RESPONSE,
+      response.config,
+      response.request
+    );
+  }
+  return response;
 });
 
 function isServerUnavailableError(error: unknown): boolean {
