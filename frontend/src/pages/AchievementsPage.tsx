@@ -68,12 +68,12 @@ export const AchievementsPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest">
-                Verified Achievements. Never Inflated Claims.
+                Real Achievements Only.
               </h1>
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-                Cerebral Heights documents student outcomes with strict evidentiary integrity. Records are published individually through Django Admin only once board transcripts, project deliverables, and publication permissions are verified.
+                We only publish real exam results, student projects, and awards after checking the records and getting permission.
               </p>
             </div>
           </div>
@@ -83,10 +83,10 @@ export const AchievementsPage: React.FC = () => {
             <ShieldCheck className="h-5 w-5 text-black shrink-0 mt-0.5" />
             <div className="space-y-1 text-xs sm:text-sm text-ink-700">
               <p className="font-display font-semibold text-black">
-                Verification Policy
+                Our Rule
               </p>
               <p>
-                Entries marked as “Archive Registry” indicate structured institutional categories awaiting verified cohort or examination publication. No unverified percentages or synthetic rankings are displayed on this website.
+                Items marked “Archive” are waiting for confirmed results and student work. We never post fake percentages or rankings.
               </p>
             </div>
           </div>

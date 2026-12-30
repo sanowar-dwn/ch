@@ -88,7 +88,7 @@ export const CreativeITCourseDetailPage: React.FC = () => {
             <div className="border border-ink-800 bg-ink-950 p-4 flex items-start gap-3 text-xs text-ink-300">
               <Info className="h-4 w-4 text-mint shrink-0 mt-0.5" />
               <span>
-                This syllabus is structured as an editable IT Training curriculum track and is not advertised as currently running until officially confirmed by Cerebral Heights. Register interest below for upcoming cohort notifications.
+                This course is planned and not open yet. Register your interest below and we will notify you when dates are confirmed.
               </span>
             </div>
           )}

@@ -84,7 +84,7 @@ export const CreativeITPage: React.FC = () => {
                 {overview.headline}
               </h1>
               <p className="text-base sm:text-xl text-ink-300 max-w-2xl leading-relaxed">
-                Practical technology, visual design, programming logic, and digital creation—structured with the same first-principles rigor that defines Cerebral Heights.
+                Practical skills in design, coding, web development, digital media, and AI—taught clearly from the ground up.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
@@ -110,14 +110,14 @@ export const CreativeITPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="ch-index-label-dark text-mint block mb-2">
-                01 / Discipline Matrix
+                01 / Course Areas
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold">
                 Training Categories
               </h2>
             </div>
             <span className="font-mono text-xs text-ink-400">
-              Fully Editable via Django Admin
+              Updated as batches open
             </span>
           </div>
 
@@ -160,7 +160,7 @@ export const CreativeITPage: React.FC = () => {
         <div className="ch-container space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2">
-              <p className="ch-index-label">02 / Editable Curriculum Tracks</p>
+              <p className="ch-index-label">02 / Planned Courses</p>
               <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial">
                 Course Catalogue
               </h2>
@@ -299,13 +299,13 @@ export const CreativeITPage: React.FC = () => {
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <p className="ch-index-label mb-2">03 / Studio Output</p>
+                  <p className="ch-index-label mb-2">03 / Student Work</p>
                   <h2 className="font-display text-3xl font-semibold tracking-editorial">
-                    Capstone Project Frameworks
+                    Sample Project Briefs
                   </h2>
                 </div>
                 <p className="text-xs text-ink-500 max-w-md">
-                  Representative curriculum project briefs. Replaced with verified student portfolio builds as confirmed cohorts graduate.
+                  Example project ideas. Real student work will be added here as batches finish.
                 </p>
               </div>
 
@@ -401,12 +401,12 @@ export const CreativeITPage: React.FC = () => {
         <div className="ch-container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
             <span className="ch-index-label-dark text-mint">06 / Course Enquiry</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
-              Register Interest in IT Training
-            </h2>
-            <p className="text-sm text-ink-300 leading-relaxed">
-              Select a proposed track to receive direct notification from our Dhaka campus when cohort dates, schedules, and prerequisites are officially confirmed.
-            </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
+                Register Interest in IT Training
+              </h2>
+              <p className="text-sm text-ink-300 leading-relaxed">
+                Pick a course you are interested in and we will let you know when batch dates and schedules are ready.
+              </p>
           </div>
           <div className="lg:col-span-8 border border-ink-800 bg-ink-950 p-6 sm:p-10">
             <DivisionEnquiryForm

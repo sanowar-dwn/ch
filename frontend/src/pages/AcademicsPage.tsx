@@ -70,10 +70,10 @@ export const AcademicsPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
               <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest leading-[1.02]">
-                Rigorous Foundations From Primary Years to A Levels.
+                Strong Basics From Primary Classes to A Levels.
               </h1>
               <p className="text-base sm:text-lg text-ink-600 max-w-2xl leading-relaxed">
-                Academic instruction at Cerebral Heights prioritizes conceptual comprehension, mathematical and scientific clarity, and articulate expression in English and Bangla.
+                We focus on clear understanding in Math and Science, and confident reading and writing in English and Bangla.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
@@ -97,7 +97,7 @@ export const AcademicsPage: React.FC = () => {
             </div>
             <div className="lg:col-span-8">
               <p className="text-sm sm:text-base text-ink-600 max-w-2xl leading-relaxed">
-                Progressive academic guidance from Class 4 through Class 10, structured so learners build durable comprehension rather than relying on last-minute memorization.
+                Step-by-step classes from Class 4 to Class 10, helping students understand topics clearly instead of cramming.
               </p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export const AcademicsPage: React.FC = () => {
             </div>
             <div className="lg:col-span-7 flex items-end">
               <p className="text-sm sm:text-base text-ink-300 max-w-2xl leading-relaxed">
-                Specification-aligned conceptual teaching, quantitative problem workshops, and structured past-paper analysis for Cambridge International and Pearson Edexcel candidates in Dhaka.
+                Clear syllabus lessons, problem-solving practice, and past-paper review for Cambridge and Edexcel students in Dhaka.
               </p>
             </div>
           </div>
@@ -208,7 +208,7 @@ export const AcademicsPage: React.FC = () => {
               Core Academic Subjects
             </h2>
             <p className="text-sm sm:text-base text-ink-600">
-              Six core disciplines taught with emphasis on theoretical clarity, analytical reasoning, and articulate written presentation.
+              Six core subjects taught for clear understanding and strong writing.
             </p>
           </div>
 
@@ -243,12 +243,12 @@ export const AcademicsPage: React.FC = () => {
       <section className="py-20 bg-ink-50 border-b border-black">
         <div className="ch-container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-5">
-            <p className="ch-index-label">04 / Pedagogy & Faculty</p>
+            <p className="ch-index-label">04 / Teaching Style</p>
             <h2 className="font-display text-3xl font-semibold tracking-editorial">
-              Concept First. Practice Second. Exam Precision Third.
+              Understand First. Practice Second. Exam Prep Third.
             </h2>
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-              Every syllabus unit begins by building intuition from first principles, moves into guided analytical problem sets, and culminates in mark-scheme-aligned assessment feedback.
+              Every chapter starts with clear basics, moves into guided practice problems, and finishes with exam-style feedback.
             </p>
             <Button to="/faculty?division=academic" variant="outline" size="sm" arrow="right">
               Academic Faculty Seats

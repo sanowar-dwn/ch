@@ -101,7 +101,7 @@ export const FacultyPage: React.FC = () => {
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-                Dedicated educators across national school levels, IGCSE/O/A Levels, and IT training disciplines. Unverified profiles remain clearly labeled as CMS seats until official faculty biographies and photographs are published.
+                Teachers for school classes, IGCSE, O/A Levels, and IT training. Full profiles and photos will be added here as they are confirmed.
               </p>
             </div>
           </div>

@@ -10,7 +10,7 @@ import {
 } from "../components/ui/PageStates";
 
 const GALLERY_CATEGORIES = [
-  { key: "all", label: "All Plates" },
+  { key: "all", label: "All Photos" },
   { key: "classrooms", label: "Classrooms" },
   { key: "teaching", label: "Teaching Activities" },
   { key: "it_training", label: "IT Training Sessions" },
@@ -83,12 +83,12 @@ export const CampusLifePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest">
-                Environment for Focused Study & Digital Craft.
+                Spaces for Study & Practical Learning.
               </h1>
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-                Visual documentation of academic spaces, digital studio setups, workshops, and institutional gatherings. All temporary editorial visuals are directly replaceable with campus photography via Django Admin.
+                Photos of classrooms, study sessions, computer desks, and workshops. Campus photos can be updated anytime in the admin panel.
               </p>
             </div>
           </div>

@@ -25,9 +25,9 @@ export const MOCK_SITE_CONFIG: SiteConfiguration = {
   institution_name: "Cerebral Heights",
   tagline: "Where Knowledge Meets Creativity.",
   institutional_intro:
-    "Cerebral Heights is a multi-disciplinary educational institution in Rasulpur R/A, Dhonia, Dhaka uniting structured Academic Education (Class 4–10, IGCSE, O Levels & A Levels) with practical IT Training and digital skill development.",
+    "Cerebral Heights is an educational center in Rasulpur R/A, Dhonia, Dhaka offering academic classes (Class 4–10, IGCSE, O Levels & A Levels) and practical IT training.",
   experience_statement:
-    "Approximately seven years of dedicated educational practice in Dhaka, Bangladesh.",
+    "Around seven years of teaching in Dhaka, Bangladesh.",
   logo_on_light_url: "",
   logo_on_dark_url: "",
   address: "Rasulpur R/A, Dhonia, Dhaka, Bangladesh",
@@ -62,7 +62,7 @@ export const MOCK_ANNOUNCEMENTS: Announcement[] = [
     id: 1,
     title: "Academic Placement & IT Training Interest Registration",
     message:
-      "Enquiries are open at our Rasulpur R/A, Dhonia campus for Academic Education (Class 4–10, IGCSE, O & A Levels) and upcoming IT Training curriculum tracks.",
+      "Admissions and enquiries are open at our Rasulpur R/A, Dhonia campus for Class 4–10, IGCSE, O & A Levels, and upcoming IT training courses.",
     link_label: "Enquire Now",
     link_url: "/admissions",
     order: 1,
@@ -73,112 +73,112 @@ export const MOCK_APPROACH_PILLARS: ApproachPillar[] = [
   {
     id: 1,
     index_label: "01",
-    title: "Learning Through Understanding",
+    title: "Learning by Understanding",
     division_focus: "Academic & IT Training",
     description:
-      "Every topic begins with conceptual clarity—why principles work and how ideas connect—before moving to examination problems or technical execution.",
+      "We start by making sure students understand why something works before moving on to exam questions or hands-on practice.",
     order: 1,
   },
   {
     id: 2,
     index_label: "02",
-    title: "Practical Skill Development",
+    title: "Hands-On Skills",
     division_focus: "IT Training",
     description:
-      "Digital capability grows through deliberate, project-oriented practice across contemporary design, code, and media workflows.",
+      "Digital skills are built through steady, real project work in design, coding, and media.",
     order: 2,
   },
   {
     id: 3,
     index_label: "03",
-    title: "Individual Growth",
-    division_focus: "Institutional Principle",
+    title: "Personal Growth",
+    division_focus: "Core Value",
     description:
-      "Students arrive with distinct strengths and foundational gaps. Instruction adapts to build steady intellectual confidence rather than uniform rote pacing.",
+      "Every student has different strengths and gaps. We adjust our teaching to help each learner build real confidence.",
     order: 3,
   },
   {
     id: 4,
     index_label: "04",
     title: "Creative Thinking",
-    division_focus: "Cross-Disciplinary",
+    division_focus: "Both Divisions",
     description:
-      "Analytical reasoning and creative synthesis reinforce each other—whether structuring an essay, solving mechanics problems, or designing an interface.",
+      "Clear logic and creative ideas work together—whether writing an essay, solving a physics problem, or designing a website.",
     order: 4,
   },
   {
     id: 5,
     index_label: "05",
-    title: "Academic Discipline",
+    title: "Strong Study Habits",
     division_focus: "Academic Education",
     description:
-      "Consistent study habits, structured syllabus mapping, and honest diagnostic feedback prepare learners thoroughly for school and international boards.",
+      "Regular practice, clear lesson plans, and honest feedback prepare students well for school and board exams.",
     order: 5,
   },
   {
     id: 6,
     index_label: "06",
-    title: "Technology-Driven Opportunities",
-    division_focus: "Future Readiness",
+    title: "Modern Tools & Opportunities",
+    division_focus: "Future Skills",
     description:
-      "By situating modern computing and creative disciplines alongside classical academics, learners gain early fluency in the tools shaping contemporary professions.",
+      "Teaching computing and digital skills alongside school subjects helps students get ready for modern jobs and higher study.",
     order: 6,
   },
 ];
 
 export const MOCK_HOMEPAGE_CONTENT: HomepageContent = {
-  hero_eyebrow: "RASULPUR R/A, DHONIA, DHAKA · ACADEMIC EDUCATION & IT TRAINING",
+  hero_eyebrow: "RASULPUR R/A, DHONIA, DHAKA · ACADEMICS & IT TRAINING",
   hero_headline: "Where Knowledge Meets Creativity.",
   hero_supporting_copy:
-    "Building academic foundations and developing the skills to shape tomorrow.",
+    "Strong school foundations and practical skills for the future.",
   hero_academic_summary:
-    "From school-level learning to international qualifications.",
+    "From school classes to international exams.",
   hero_academic_cta: "Explore Academics",
   hero_creative_it_summary:
-    "Developing practical digital and creative skills for the future.",
+    "Practical digital and tech skills for real work.",
   hero_creative_it_cta: "Explore IT Training",
   hero_image_url: "/images/hero-architecture.jpg",
   hero_image_caption:
-    "CEREBRAL HEIGHTS — DUAL-DISCIPLINE LEARNING ENVIRONMENT, DHAKA",
+    "CEREBRAL HEIGHTS — LEARNING SPACE, DHAKA",
   intro_headline: "Education Beyond Boundaries.",
   intro_lead:
-    "For approximately seven years in Dhaka, Cerebral Heights has operated on a clear conviction: intellectual discipline in core academics and fluency in creative technology belong under the same roof.",
+    "For around seven years in Dhaka, Cerebral Heights has brought strong school teaching and practical IT training together under one roof.",
   intro_body:
-    "Traditional academic mastery cultivates analytical reasoning, conceptual depth, and disciplined study habits. Practical digital education translates that analytical foundation into contemporary creative, computational, and problem-solving capability. Rather than treating classroom excellence and modern digital literacy as separate worlds, Cerebral Heights brings both practices into one coherent learning culture.",
+    "Core school subjects build clear thinking and steady study habits. Practical IT training turns that thinking into useful design, coding, and digital skills. Instead of keeping them separate, we bring both together in one learning space.",
   intro_primary_image_url: "/images/academic-study.jpg",
   intro_secondary_image_url: "/images/creative-studio.jpg",
-  divisions_headline: "Two Distinct Disciplines. One Standard of Rigor.",
+  divisions_headline: "Two Programs. One Clear Standard.",
   creative_it_headline: "Create. Innovate. Build Your Future.",
   creative_it_subcopy:
-    "Our IT Training division is Cerebral Heights' forward-looking skills initiative—structured around design, software development, digital media, and emerging technology tracks editable as cohorts are confirmed.",
-  approach_headline: "Thoughtful Instruction Over Rote Memorization.",
+    "Our IT Training program covers design, web development, programming, digital media, and AI. Courses are updated here as batches open.",
+  approach_headline: "Clear Teaching Over Memorizing.",
   approach_intro:
-    "Whether preparing for board examinations or exploring digital craft, our approach prioritizes conceptual clarity, deliberate practice, and individual intellectual maturity.",
+    "Whether preparing for board exams or learning a digital skill, we focus on clear understanding, regular practice, and steady progress.",
   approach_pillars: MOCK_APPROACH_PILLARS,
   admission_cta_headline: "Your Next Chapter Starts Here.",
   admission_cta_subcopy:
-    "Connect with our admissions desk in Rasulpur R/A, Dhonia, Dhaka to enquire about Academic Education placement or register interest in upcoming IT Training tracks.",
+    "Get in touch with our team in Rasulpur R/A, Dhonia, Dhaka to ask about academic classes or upcoming IT training courses.",
   updated_at: NOW_ISO,
 };
 
 export const MOCK_ABOUT_CONTENT: AboutPageContent = {
-  headline: "An Institution Built for Analytical Depth and Creative Fluency.",
+  headline: "Built for Clear Thinking and Practical Skills.",
   subheadline:
-    "Based in Rasulpur R/A, Dhonia, Dhaka, Cerebral Heights brings together approximately seven years of academic teaching heritage with practical IT and digital skills training.",
+    "Based in Rasulpur R/A, Dhonia, Dhaka, Cerebral Heights combines around seven years of teaching experience with practical IT and digital skills training.",
   our_story:
-    "Cerebral Heights began in Dhaka with a commitment to serious, concept-driven academic teaching—helping students move beyond mechanical memorization toward genuine understanding across Mathematics, the Sciences, English, and Bangla.\n\nOver approximately seven years of sustained work with school and international-curriculum learners, a second imperative became clear: academic qualifications alone are only half of an educated young person's preparation. Our IT Training division extends Cerebral Heights' mission into practical technology, design systems, programming, and digital creation.",
+    "Cerebral Heights started in Dhaka with a simple goal: teach core subjects clearly so students truly understand Mathematics, Science, English, and Bangla instead of just memorizing them.\n\nOver around seven years of teaching school and international-curriculum students, we saw another need: good grades alone are only half the picture. Our IT Training program extends what we do into practical design, coding, and digital skills.",
   mission:
-    "To cultivate clear-thinking learners through disciplined academic education from primary classes to international qualifications, while equipping students and young practitioners with practical, relevant technology and creative capabilities.",
+    "To help students think clearly through strong academic teaching from primary school to international exams, while teaching practical tech and creative skills.",
   vision:
-    "To stand as a trusted multi-disciplinary learning institution in Dhaka where classical academic precision and contemporary creative technology reinforce one another.",
+    "To be a trusted place in Dhaka where strong school learning and modern IT skills support each other.",
   educational_philosophy:
-    "We believe lasting competence comes from first principles. In Academic Education, that means understanding why a mathematical proof or scientific law holds before practicing examination technique. In IT Training, that means mastering visual hierarchy, computational logic, and problem framing rather than merely memorizing software menus.",
+    "Real skill starts with the basics. In school subjects, that means understanding why a formula or rule works before practicing exam papers. In IT Training, that means learning design and logic—not just memorizing buttons in a program.",
   our_approach:
-    "Instruction at Cerebral Heights combines structured syllabus progression, close attention to foundational gaps, regular conceptual dialogue, and hands-on studio practice for technology disciplines.",
+    "Our teaching combines clear lesson plans, fixing basic gaps early, open discussion, and hands-on practice for IT courses.",
   institutional_history:
-    "With approximately seven years of educational experience serving families in Dhonia and surrounding communities in Dhaka, Cerebral Heights continues to evolve thoughtfully—expanding from core national and international academic guidance into a dual-division institution integrating practical IT Training.",
+    "With around seven years of teaching families in Dhonia and nearby areas of Dhaka, Cerebral Heights continues to grow—adding practical IT training alongside our core school and international classes.",
   campus_introduction:
-    "Located at Rasulpur R/A, Dhonia, Dhaka, Bangladesh, our campus environment is organized for focused academic study, small-group conceptual discussion, and practical technology instruction.",
+    "Located at Rasulpur R/A, Dhonia, Dhaka, Bangladesh, our campus is set up for quiet study, small-group teaching, and hands-on IT classes.",
   image_url: "/images/campus-library.jpg",
   approach_pillars: MOCK_APPROACH_PILLARS,
   updated_at: NOW_ISO,
@@ -191,9 +191,9 @@ export const MOCK_SUBJECTS: Subject[] = [
     slug: "mathematics",
     code: "MATH",
     short_description:
-      "Quantitative reasoning, algebraic structure, geometry, calculus, and analytical problem solving.",
+      "Numbers, algebra, geometry, calculus, and problem solving.",
     overview:
-      "Structured progression from arithmetic fluency and geometric intuition in primary years to pure mathematics, mechanics, and statistics at IGCSE, O Level, and A Level standards.",
+      "Step-by-step progress from basic math in primary school to pure math, mechanics, and statistics for IGCSE, O Levels, and A Levels.",
     order: 1,
   },
   {
@@ -202,9 +202,9 @@ export const MOCK_SUBJECTS: Subject[] = [
     slug: "physics",
     code: "PHYS",
     short_description:
-      "Classical mechanics, waves, electricity, fields, and mathematical modeling of physical laws.",
+      "Motion, waves, electricity, forces, and how the physical world works.",
     overview:
-      "Emphasizes physical intuition, dimensional reasoning, diagramming, and clear derivation across secondary and international examination syllabi.",
+      "Focuses on understanding laws, drawing clear diagrams, and solving problems step by step for school and international exams.",
     order: 2,
   },
   {
@@ -213,9 +213,9 @@ export const MOCK_SUBJECTS: Subject[] = [
     slug: "chemistry",
     code: "CHEM",
     short_description:
-      "Atomic structure, chemical bonding, stoichiometry, energetics, and organic synthesis.",
+      "Atoms, bonding, reactions, energy changes, and organic chemistry.",
     overview:
-      "Builds conceptual fluency across physical, inorganic, and organic chemistry so learners reason through unfamiliar reactions rather than memorizing isolated equations.",
+      "Helps students understand why reactions happen instead of memorizing equations one by one.",
     order: 3,
   },
   {
@@ -224,9 +224,9 @@ export const MOCK_SUBJECTS: Subject[] = [
     slug: "biology",
     code: "BIOL",
     short_description:
-      "Cellular systems, physiology, genetics, ecology, and scientific data interpretation.",
+      "Cells, body systems, genetics, ecology, and reading scientific data.",
     overview:
-      "Connects molecular mechanisms to organismal biology while cultivating precise scientific terminology required by national and international boards.",
+      "Connects how living things work with the exact terms needed for national and international exams.",
     order: 4,
   },
   {
@@ -235,9 +235,9 @@ export const MOCK_SUBJECTS: Subject[] = [
     slug: "english",
     code: "ENGL",
     short_description:
-      "Critical reading, grammatical precision, structured composition, and articulate expression.",
+      "Reading, grammar, clear writing, and confident communication.",
     overview:
-      "Develops clear written argument, comprehension accuracy, vocabulary depth, and academic communication across school and international qualifications.",
+      "Builds stronger comprehension, vocabulary, and essay writing for school and international exams.",
     order: 5,
   },
   {
@@ -246,9 +246,9 @@ export const MOCK_SUBJECTS: Subject[] = [
     slug: "bangla",
     code: "BNGL",
     short_description:
-      "Literary appreciation, linguistic accuracy, composition, and mother-tongue fluency.",
+      "Reading, grammar, essays, and strong everyday language skills.",
     overview:
-      "Strengthens reading comprehension, grammar, formal writing, and syllabus mastery for school-level and board examinations.",
+      "Strengthens comprehension, grammar, formal writing, and exam preparation for school classes.",
     order: 6,
   },
 ];
@@ -266,25 +266,25 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
     tier_display: "Primary",
     curriculum_framework: "Primary School Foundation",
     tagline:
-      "Cultivating curiosity, numeracy, reading fluency, and disciplined study habits early.",
+      "Building strong reading, math, and study habits early.",
     short_summary:
-      "Foundational instruction for Class 4 and Class 5 learners focusing on core numeracy, language clarity in English and Bangla, and early scientific observation.",
+      "Core classes for Class 4 and Class 5 focused on math basics, English and Bangla reading and writing, and everyday science.",
     overview:
-      "The Primary program establishes the intellectual habits that carry a learner through secondary and international education. Rather than rushing young students through worksheets, lessons prioritize clear comprehension in Mathematics, expressive confidence in English and Bangla, and structured curiosity about everyday science.",
+      "Our Primary program builds the study habits students need for later classes. Instead of rushing through worksheets, lessons make sure young learners clearly understand Math, English, Bangla, and basic science.",
     teaching_methodology:
-      "Guided explanation, step-by-step problem walkthroughs, reading aloud with comprehension discussion, and patient reinforcement of core arithmetic and grammar.",
+      "Clear explanations, step-by-step examples, reading practice, and patient help with core math and grammar.",
     assessment_approach:
-      "Low-stress formative checks and periodic chapter reviews designed to detect misconceptions early.",
+      "Short, low-stress checks and chapter reviews to spot confusion early.",
     learning_focus: [
-      "Number sense, fractions, geometry basics, and word-problem translation",
-      "Reading comprehension, sentence craft, and handwriting clarity in English & Bangla",
-      "Foundational scientific vocabulary and structured notebook organization",
+      "Number basics, fractions, simple geometry, and word problems",
+      "Reading, clear sentences, and neat writing in English & Bangla",
+      "Basic science words and organized notes",
     ],
     subjects: subjectByName(["Mathematics", "English", "Bangla"]),
     highlights: [
-      { id: 1, title: "Conceptual Arithmetic", description: "Building genuine facility with numbers before abstract formulas.", order: 1 },
-      { id: 2, title: "Bilingual Literacy", description: "Balanced attention to English and Bangla reading and writing.", order: 2 },
-      { id: 3, title: "Study Architecture", description: "Helping young learners organize notes, questions, and revision.", order: 3 },
+      { id: 1, title: "Clear Math Basics", description: "Understanding numbers well before memorizing formulas.", order: 1 },
+      { id: 2, title: "English & Bangla", description: "Balanced reading and writing practice in both languages.", order: 2 },
+      { id: 3, title: "Study Habits", description: "Helping young students keep neat notes and revise regularly.", order: 3 },
     ],
     image_url: "/images/program-primary.jpg",
     seo_title: "Class 4–5 — Primary Academic Foundation | Cerebral Heights Dhaka",
@@ -299,25 +299,25 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
     tier_display: "Junior",
     curriculum_framework: "Junior Secondary Curriculum",
     tagline:
-      "Bridging primary fundamentals with formal algebra, scientific inquiry, and analytical writing.",
+      "Moving smoothly from basics to algebra, science, and structured writing.",
     short_summary:
-      "Structured academic development across Class 6, Class 7, and Class 8 covering Mathematics, foundational Sciences, English, and Bangla.",
+      "Guided classes for Class 6, 7, and 8 covering Mathematics, Science, English, and Bangla.",
     overview:
-      "Junior secondary years mark the transition from concrete arithmetic and descriptive reading to abstract algebra, formal scientific reasoning, and structured composition. Cerebral Heights guides learners systematically through this inflection point so no hidden conceptual gaps carry into senior classes.",
+      "Junior classes are where students shift from simple arithmetic to algebra, science, and longer essays. We guide them step by step so no hidden gaps follow them into senior classes.",
     teaching_methodology:
-      "Concept-first lectures paired with worked analytical examples, structured questioning, and progressive independent problem sets.",
+      "Clear explanations followed by worked examples, open questions, and steady practice sets.",
     assessment_approach:
-      "Topic-end diagnostic evaluations with written feedback on method, presentation, and accuracy.",
+      "Chapter-end reviews with clear written feedback on method and accuracy.",
     learning_focus: [
-      "Algebraic manipulation, proportional reasoning, and deductive geometry",
-      "Introduction to physical, chemical, and biological principles",
-      "Paragraph architecture, grammar accuracy, and critical comprehension",
+      "Algebra, ratios, and core geometry",
+      "Basics of Physics, Chemistry, and Biology",
+      "Clear paragraphs, grammar, and reading comprehension",
     ],
     subjects: subjectByName(["Mathematics", "Physics", "Chemistry", "Biology", "English", "Bangla"]),
     highlights: [
-      { id: 4, title: "Algebraic Transition", description: "Smooth progression from arithmetic to symbolic reasoning.", order: 1 },
-      { id: 5, title: "Integrated Sciences", description: "Early clarity across Physics, Chemistry, and Biology concepts.", order: 2 },
-      { id: 6, title: "Analytical Writing", description: "Structured essay and comprehension practice in English and Bangla.", order: 3 },
+      { id: 4, title: "Algebra Basics", description: "Smooth shift from everyday arithmetic to algebra.", order: 1 },
+      { id: 5, title: "Core Sciences", description: "Early clarity in Physics, Chemistry, and Biology.", order: 2 },
+      { id: 6, title: "Clear Writing", description: "Guided essay and comprehension practice in English and Bangla.", order: 3 },
     ],
     image_url: "/images/program-junior.jpg",
     seo_title: "Class 6–8 — Junior Secondary Progression | Cerebral Heights Dhaka",
@@ -332,25 +332,25 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
     tier_display: "Secondary",
     curriculum_framework: "Secondary School Certificate Alignment",
     tagline:
-      "Rigorous conceptual mastery and disciplined examination preparation for senior secondary learners.",
+      "Solid understanding and steady exam prep for Class 9 and 10.",
     short_summary:
-      "Comprehensive subject instruction for Class 9 and Class 10 across Mathematics, Physics, Chemistry, Biology, English, and Bangla.",
+      "Complete subject support for Class 9 and 10 in Math, Physics, Chemistry, Biology, English, and Bangla.",
     overview:
-      "In Class 9 and Class 10, academic demands intensify significantly. Our Secondary program balances thorough syllabus coverage with deep conceptual explanation—ensuring learners handle unfamiliar creative and analytical examination questions with composure.",
+      "Class 9 and 10 bring heavier syllabi and tougher exams. We balance full syllabus coverage with clear explanations so students can handle new and tricky exam questions calmly.",
     teaching_methodology:
-      "Syllabus-mapped chapter progression, derivation-based science teaching, multi-step mathematical problem workshops, and structured answer-writing frameworks.",
+      "Planned chapter coverage, clear science derivations, step-by-step math practice, and structured answer writing.",
     assessment_approach:
-      "Timed chapter assessments, cumulative syllabus reviews, and line-by-line script feedback.",
+      "Timed chapter tests, full reviews, and clear feedback on written answers.",
     learning_focus: [
-      "Complete mastery of secondary Mathematics, trigonometry, and mensuration",
-      "Quantitative problem solving and conceptual clarity in Physics, Chemistry, and Biology",
-      "Board-standard written precision in English and Bangla",
+      "Complete coverage of secondary Math, trigonometry, and geometry",
+      "Clear problem solving in Physics, Chemistry, and Biology",
+      "Exam-ready writing in English and Bangla",
     ],
     subjects: subjectByName(["Mathematics", "Physics", "Chemistry", "Biology", "English", "Bangla"]),
     highlights: [
-      { id: 7, title: "First-Principles Science", description: "Understanding laws and derivations behind every formula.", order: 1 },
-      { id: 8, title: "Structured Exam Craft", description: "Clear diagramming, step-marking awareness, and time discipline.", order: 2 },
-      { id: 9, title: "Cumulative Revision", description: "Systematic review cycles preventing last-minute cramming.", order: 3 },
+      { id: 7, title: "Clear Science Basics", description: "Understanding the rules behind every formula.", order: 1 },
+      { id: 8, title: "Exam Practice", description: "Clean diagrams, clear steps, and good time management.", order: 2 },
+      { id: 9, title: "Regular Revision", description: "Steady review cycles to avoid last-minute cramming.", order: 3 },
     ],
     image_url: "/images/program-secondary.jpg",
     seo_title: "Class 9–10 — Secondary Board Preparation | Cerebral Heights Dhaka",
@@ -365,25 +365,25 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
     tier_display: "International",
     curriculum_framework: "Cambridge IGCSE & Pearson Edexcel International GCSE",
     tagline:
-      "International-standard analytical precision, scientific reasoning, and examination fluency.",
+      "Focused prep for Cambridge and Edexcel IGCSE exams.",
     short_summary:
-      "Targeted academic instruction aligned with IGCSE syllabi across Mathematics, Physics, Chemistry, Biology, English, and Bangla.",
+      "IGCSE classes in Mathematics, Physics, Chemistry, Biology, English, and Bangla.",
     overview:
-      "IGCSE qualifications reward genuine application of concepts over memorized textbook passages. Instruction at Cerebral Heights aligns closely with current syllabus specifications, command words, and data-interpretation expectations across core STEM and language subjects.",
+      "IGCSE exams test how well students apply what they know, not just what they memorize. Our lessons follow current syllabus goals, question words, and past-paper patterns closely.",
     teaching_methodology:
-      "Specification-aligned conceptual teaching, command-word analysis, structured past-paper deconstruction, and precise scientific phrasing.",
+      "Syllabus-focused lessons, breaking down exam questions, past-paper practice, and clear scientific writing.",
     assessment_approach:
-      "Mark-scheme-informed unit tests and full-paper timed simulations with diagnostic review.",
+      "Mark-scheme-based topic tests and timed mock papers with clear feedback.",
     learning_focus: [
-      "Application of mathematical and scientific principles to unfamiliar problem contexts",
-      "Mastery of international examination command terms and experimental data questions",
-      "Clear, concise written expression aligned with international grading criteria",
+      "Applying math and science ideas to new exam problems",
+      "Understanding exam question words and data questions",
+      "Clear, concise answers that match grading standards",
     ],
     subjects: subjectByName(["Mathematics", "Physics", "Chemistry", "Biology", "English", "Bangla"]),
     highlights: [
-      { id: 10, title: "Specification Alignment", description: "Every lesson maps cleanly to official syllabus learning objectives.", order: 1 },
-      { id: 11, title: "Analytical Application", description: "Training students to reason through multi-part unfamiliar questions.", order: 2 },
-      { id: 12, title: "Mark-Scheme Precision", description: "Developing exactness in scientific terminology and working steps.", order: 3 },
+      { id: 10, title: "Syllabus Focus", description: "Every lesson matches official exam topics.", order: 1 },
+      { id: 11, title: "Problem Solving", description: "Practice working through multi-step questions calmly.", order: 2 },
+      { id: 12, title: "Mark-Scheme Clarity", description: "Learning exact terms and clear working steps.", order: 3 },
     ],
     image_url: "/images/program-igcse.jpg",
     seo_title: "IGCSE — International General Certificate | Cerebral Heights Dhaka",
@@ -398,25 +398,25 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
     tier_display: "International",
     curriculum_framework: "Cambridge O Level & International Equivalent",
     tagline:
-      "Deep conceptual grounding and disciplined problem-solving craft for O Level candidates.",
+      "Clear teaching and steady exam practice for O Level students.",
     short_summary:
-      "Dedicated O Level academic guidance across Mathematics, Physics, Chemistry, Biology, English, and Bangla.",
+      "Dedicated O Level classes in Mathematics, Physics, Chemistry, Biology, English, and Bangla.",
     overview:
-      "O Level candidates require strong theoretical command paired with calm, methodical execution under examination timing. Our O Level program builds complete syllabus fluency before guiding learners through structured question-type analysis and timed paper practice.",
+      "O Level students need solid theory and calm practice under exam timing. We cover every topic thoroughly before guiding students through past papers and common mistakes.",
     teaching_methodology:
-      "Rigorous theoretical exposition, topical question analysis, error-log tracking, and individualized support on challenging syllabus areas.",
+      "Clear topic explanations, topical past papers, mistake tracking, and extra help on harder chapters.",
     assessment_approach:
-      "Topical checkpoints progressing to full-paper evaluations under examination conditions.",
+      "Topic tests leading up to full timed papers under exam conditions.",
     learning_focus: [
-      "Thorough command of O Level Mathematics and core Pure Sciences",
-      "Language precision, comprehension inference, and composition discipline in English & Bangla",
-      "Personal error-pattern diagnosis and time-allocation strategy",
+      "Strong command of O Level Math and Sciences",
+      "Clear reading, comprehension, and writing in English & Bangla",
+      "Spotting repeat mistakes and managing exam time",
     ],
     subjects: subjectByName(["Mathematics", "Physics", "Chemistry", "Biology", "English", "Bangla"]),
     highlights: [
-      { id: 13, title: "Topical Depth", description: "Exhaustive conceptual coverage before past-paper drilling.", order: 1 },
-      { id: 14, title: "Error Diagnosis", description: "Identifying recurring reasoning slips and correcting them systematically.", order: 2 },
-      { id: 15, title: "Balanced Subject Support", description: "Coordinated academic rigor across STEM and languages.", order: 3 },
+      { id: 13, title: "Full Topic Coverage", description: "Understand each topic well before drilling past papers.", order: 1 },
+      { id: 14, title: "Fixing Mistakes", description: "Finding repeat errors and correcting them early.", order: 2 },
+      { id: 15, title: "All Core Subjects", description: "Steady support across both science and language subjects.", order: 3 },
     ],
     image_url: "/images/program-olevels.jpg",
     seo_title: "O Levels — GCE Ordinary Level | Cerebral Heights Dhaka",
@@ -431,25 +431,25 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
     tier_display: "International",
     curriculum_framework: "Cambridge International & Pearson Edexcel AS / A Levels",
     tagline:
-      "Pre-university intellectual rigor in advanced Mathematics, Sciences, and academic English.",
+      "University-ready teaching in Math, Sciences, and English.",
     short_summary:
-      "Advanced AS and A2 academic instruction preparing learners for university-level reasoning in Mathematics, Physics, Chemistry, Biology, and English.",
+      "AS and A2 classes helping students master advanced Mathematics, Physics, Chemistry, Biology, and English.",
     overview:
-      "The jump from O Levels or IGCSE to AS and A2 Levels demands an entirely higher order of mathematical maturity, multi-concept synthesis, and independent study discipline. Cerebral Heights supports A Level learners through rigorous derivations, synoptic problem solving, and university-ready analytical depth.",
+      "Moving from O Levels or IGCSE to AS and A2 Levels takes stronger problem-solving skills and independent study. We guide A Level students through clear derivations, mixed-topic questions, and steady exam preparation.",
     teaching_methodology:
-      "Seminar-style theoretical depth, multi-topic synoptic problem sets, mathematical proof and derivation clarity, and structured paper strategy across AS and A2 units.",
+      "In-depth lessons, mixed-topic problem sets, clear proofs, and focused paper strategy for AS and A2.",
     assessment_approach:
-      "Unit-specific timed assessments, synoptic review papers, and detailed feedback on analytical rigor.",
+      "Timed unit tests, review papers, and detailed feedback on accuracy and clarity.",
     learning_focus: [
-      "Advanced calculus, mechanics, statistics, and formal mathematical proof",
-      "Synoptic theoretical and quantitative mastery in AS/A2 Physics, Chemistry, and Biology",
-      "Pre-university critical analysis and structured academic argumentation",
+      "Calculus, mechanics, statistics, and clear math proofs",
+      "Strong command of AS/A2 Physics, Chemistry, and Biology",
+      "Clear critical reading and academic writing",
     ],
     subjects: subjectByName(["Mathematics", "Physics", "Chemistry", "Biology", "English"]),
     highlights: [
-      { id: 16, title: "AS to A2 Continuity", description: "Coherent progression from foundational AS units to synoptic A2 papers.", order: 1 },
-      { id: 17, title: "University Preparation", description: "Cultivating independent analytical habits required in higher education.", order: 2 },
-      { id: 18, title: "Quantitative Rigor", description: "Deep mathematical modeling across Pure Math and the Sciences.", order: 3 },
+      { id: 16, title: "AS to A2 Path", description: "Smooth step from AS basics to full A2 exams.", order: 1 },
+      { id: 17, title: "University Readiness", description: "Building independent study habits needed after school.", order: 2 },
+      { id: 18, title: "Strong Math & Science", description: "Clear problem solving across math and science papers.", order: 3 },
     ],
     image_url: "/images/program-alevels.jpg",
     seo_title: "A Levels — GCE Advanced Level (AS & A2) | Cerebral Heights Dhaka",
@@ -459,8 +459,7 @@ export const MOCK_ACADEMIC_PROGRAMS: AcademicProgram[] = [
 
 export const MOCK_ACADEMICS_OVERVIEW: AcademicsOverview = {
   division: "Academic Education",
-  headline:
-    "Structured Academic Foundations from Primary Learning to International Qualifications.",
+  headline: "Strong Foundations From Primary Classes to International Exams.",
   programs: MOCK_ACADEMIC_PROGRAMS,
   subjects: MOCK_SUBJECTS,
 };
@@ -484,17 +483,17 @@ export const MOCK_FACULTY: FacultyMember[] = [
   {
     id: 1,
     slug: "academic-mathematics-physics-chair",
-    name: "Academic Faculty — Quantitative & Physical Sciences",
+    name: "Academic Faculty — Math & Physics",
     profile_type: "academic",
     profile_type_display: "Academic Teacher",
     division: "academic",
     division_display: "Academic Education",
-    designation: "Academic Department Seat (Profile Pending Publication)",
+    designation: "Department Listing (Profile Coming Soon)",
     subject_or_specialization: "Mathematics & Physics",
     specializations: specByNames(["Mathematics", "Physics"]),
-    qualification: "Verified faculty credentials published upon profile release",
+    qualification: "Details will be added once confirmed",
     biography:
-      "Dedicated faculty seat covering secondary and senior academic instruction in Mathematics and Physics. Individual instructor portraits and verified credentials are updated directly through the Cerebral Heights CMS.",
+      "Covers secondary and senior classes in Mathematics and Physics. Full teacher profiles and photos will be added through our admin panel.",
     photo_url: "/images/faculty-academic-stem.jpg",
     is_placeholder: true,
     is_featured: true,
@@ -503,17 +502,17 @@ export const MOCK_FACULTY: FacultyMember[] = [
   {
     id: 2,
     slug: "international-curriculum-sciences-chair",
-    name: "International Curriculum Faculty — IGCSE, O & A Levels",
+    name: "International Curriculum — Sciences",
     profile_type: "international",
-    profile_type_display: "International Curriculum Teacher",
+    profile_type_display: "International Teacher",
     division: "academic",
     division_display: "Academic Education",
-    designation: "International Curriculum Seat (Profile Pending Publication)",
-    subject_or_specialization: "Chemistry, Biology & International Sciences",
+    designation: "Department Listing (Profile Coming Soon)",
+    subject_or_specialization: "Chemistry, Biology & IGCSE / O / A Levels",
     specializations: specByNames(["Chemistry", "Biology", "IGCSE, O & A Levels"]),
-    qualification: "Verified faculty credentials published upon profile release",
+    qualification: "Details will be added once confirmed",
     biography:
-      "Instructional seat supporting Cambridge and Pearson Edexcel learners across Chemistry, Biology, and synoptic examination preparation.",
+      "Supports Cambridge and Pearson Edexcel students across Chemistry, Biology, and exam preparation.",
     photo_url: "/images/faculty-international.jpg",
     is_placeholder: true,
     is_featured: true,
@@ -522,17 +521,17 @@ export const MOCK_FACULTY: FacultyMember[] = [
   {
     id: 3,
     slug: "academic-languages-humanities-chair",
-    name: "Academic Faculty — Languages & Composition",
+    name: "Academic Faculty — Languages",
     profile_type: "academic",
     profile_type_display: "Academic Teacher",
     division: "academic",
     division_display: "Academic Education",
-    designation: "Languages Department Seat (Profile Pending Publication)",
+    designation: "Department Listing (Profile Coming Soon)",
     subject_or_specialization: "English & Bangla",
     specializations: specByNames(["English & Bangla"]),
-    qualification: "Verified faculty credentials published upon profile release",
+    qualification: "Details will be added once confirmed",
     biography:
-      "Focused on reading comprehension, grammatical clarity, and analytical writing across Class 4–10 and international language syllabi.",
+      "Focuses on reading, grammar, and clear writing for Class 4–10 and international exams.",
     photo_url: "/images/faculty-languages.jpg",
     is_placeholder: true,
     is_featured: true,
@@ -541,17 +540,17 @@ export const MOCK_FACULTY: FacultyMember[] = [
   {
     id: 4,
     slug: "it-training-design-instructor-seat",
-    name: "IT Training Lead — Design Systems & UI/UX",
+    name: "IT Trainer — Design & UI/UX",
     profile_type: "creative_it",
-    profile_type_display: "IT Training Instructor",
+    profile_type_display: "IT Instructor",
     division: "creative_it",
     division_display: "IT Training",
-    designation: "IT Training Instructor Seat (Profile Pending Publication)",
-    subject_or_specialization: "Graphic Design, Typography & UI/UX Design",
+    designation: "Trainer Listing (Profile Coming Soon)",
+    subject_or_specialization: "Graphic Design & UI/UX Design",
     specializations: specByNames(["Visual & UI/UX Design"]),
-    qualification: "Practitioner credentials published upon cohort confirmation",
+    qualification: "Details will be shared when batches open",
     biography:
-      "Studio instruction role guiding visual communication, grid systems, interface design, and practical portfolio craft within the IT Training division.",
+      "Leads practical classes in visual design, layout, and user interface design for our IT Training program.",
     photo_url: "/images/faculty-design.jpg",
     is_placeholder: true,
     is_featured: true,
@@ -560,17 +559,17 @@ export const MOCK_FACULTY: FacultyMember[] = [
   {
     id: 5,
     slug: "it-training-engineering-trainer-seat",
-    name: "IT Trainer — Web & Software Development",
+    name: "IT Trainer — Web & Programming",
     profile_type: "trainer",
-    profile_type_display: "Professional Trainer",
+    profile_type_display: "IT Trainer",
     division: "creative_it",
     division_display: "IT Training",
-    designation: "Professional IT Trainer Seat (Profile Pending Publication)",
-    subject_or_specialization: "Web Development, Programming & Applied AI",
+    designation: "Trainer Listing (Profile Coming Soon)",
+    subject_or_specialization: "Web Development, Programming & AI",
     specializations: specByNames(["Web & Software Engineering", "Digital Media & AI Workflows"]),
-    qualification: "Practitioner credentials published upon cohort confirmation",
+    qualification: "Details will be shared when batches open",
     biography:
-      "Practical engineering trainer seat covering modern web architecture, programming fundamentals, and responsible AI workflows.",
+      "Leads hands-on classes in building websites, core programming, and practical AI tools.",
     photo_url: "/images/faculty-engineering.jpg",
     is_placeholder: true,
     is_featured: true,
@@ -590,15 +589,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "design",
     title: "Graphic Design",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Typography, grid systems, visual identity, and print-to-digital communication.",
+      "Typography, layouts, brand design, and graphics for print and digital.",
     short_description:
-      "Editable curriculum track covering visual composition, Swiss grid hierarchy, color discipline, brand identity systems, and industry layout tools.",
+      "Planned course covering layout, color, typography, brand design, and everyday design tools.",
     introduction:
-      "Graphic Design in our IT Training division approaches visual communication as structured problem solving rather than superficial decoration. Learners explore how typography, proportion, contrast, and grid systems communicate clarity across editorial and commercial mediums.",
+      "Graphic Design teaches how to communicate clearly through visuals—using type, spacing, balance, and contrast for both print and screen.",
     overview:
-      "Note: This syllabus represents a planned IT Training curriculum track and is fully configurable by the institution. Register interest to be notified when cohort schedules are officially confirmed.",
+      "Note: This course is planned and not open yet. You can register interest to hear when a batch starts.",
     skills_covered: [
       "Typographic hierarchy & pairing",
       "Grid systems & editorial layout",
@@ -635,15 +634,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "design",
     title: "UI/UX Design",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Information architecture, interaction flows, component systems, and interface craft.",
+      "Planning, wireframing, and designing clean websites and apps.",
     short_description:
-      "Editable curriculum track introducing user research fundamentals, wireframing, design tokens, accessible UI systems, and interactive prototyping.",
+      "Planned course covering user research basics, wireframes, layout systems, and prototypes.",
     introduction:
-      "UI/UX Design bridges analytical structure and visual clarity—teaching learners how digital products are organized, navigated, and experienced across desktop and mobile viewports.",
+      "UI/UX Design teaches how digital products are organized and designed so they are easy to use on both phones and computers.",
     overview:
-      "Note: Proposed IT Training track awaiting institutional cohort confirmation. Curriculum modules, duration, and prerequisites remain customizable in Django Admin.",
+      "Note: This course is planned and can be updated anytime. Register interest to hear when a batch is confirmed.",
     skills_covered: [
       "Information architecture & user flows",
       "Component libraries & design tokens",
@@ -680,15 +679,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "development",
     title: "Web Development",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Semantic HTML, modern CSS architecture, TypeScript interactivity, and REST integration.",
+      "HTML, CSS, JavaScript, TypeScript, and building modern websites.",
     short_description:
-      "Editable curriculum track focused on building fast, accessible, standards-compliant websites and modern web applications.",
+      "Planned course focused on building fast, responsive websites and web apps.",
     introduction:
-      "Web Development introduces learners to the engineering craft behind modern websites—starting with semantic document structure and responsive CSS before advancing to component-driven applications.",
+      "Web Development covers the core skills behind modern websites—from clean HTML and CSS layouts to interactive web apps.",
     overview:
-      "Note: Proposed IT Training track awaiting cohort schedule confirmation. Visitors may submit an enquiry to register early interest.",
+      "Note: This course is planned and waiting for batch dates. You can register early interest below.",
     skills_covered: [
       "Semantic HTML5 & modern CSS Grid/Flexbox",
       "JavaScript & TypeScript fundamentals",
@@ -725,15 +724,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "programming",
     title: "Programming",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Algorithmic thinking, structured problem decomposition, and Python software fundamentals.",
+      "Logic, problem solving, and coding basics with Python.",
     short_description:
-      "Editable curriculum track building strong computational logic, data structures, and clean coding discipline from first principles.",
+      "Planned course building strong coding logic, core data structures, and clean habits.",
     introduction:
-      "Designed to complement analytical mathematics, the Programming track emphasizes how to think computationally—breaking problems into clear, testable steps.",
+      "The Programming course teaches how to break problems into clear steps and solve them with code.",
     overview:
-      "Note: Proposed IT Training track; exact batch availability and schedules are published only once confirmed by Cerebral Heights.",
+      "Note: This course is planned; dates and schedules will be shared once confirmed.",
     skills_covered: [
       "Variables, control flow, and functional decomposition",
       "Core data structures & algorithmic efficiency",
@@ -770,15 +769,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "digital-media",
     title: "Digital Marketing",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Audience research, editorial content strategy, search visibility, and ethical analytics.",
+      "Audience research, content, SEO, and reading campaign results.",
     short_description:
-      "Editable curriculum track covering search engine fundamentals, content positioning, campaign architecture, and performance measurement.",
+      "Planned course covering search basics, clear content, online ads, and tracking results.",
     introduction:
-      "Digital Marketing focuses on clear communication, audience understanding, and measurable strategy rather than short-lived platform gimmicks.",
+      "Digital Marketing focuses on clear messaging, knowing your audience, and measuring what works.",
     overview:
-      "Note: Proposed IT Training track editable via Django Admin. Register interest for upcoming cohort announcements.",
+      "Note: This course is planned and updated as batches open. Register interest for future updates.",
     skills_covered: [
       "Search engine optimization (SEO) fundamentals",
       "Editorial copywriting & brand positioning",
@@ -815,15 +814,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "digital-media",
     title: "Video Editing and Motion Graphics",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Visual pacing, non-linear editing, kinetic typography, and audio-visual storytelling.",
+      "Editing videos, clean audio, text animation, and visual pacing.",
     short_description:
-      "Editable curriculum track exploring narrative editing structure, sound alignment, and clean typographic motion design.",
+      "Planned course covering video editing, sound sync, and simple motion graphics.",
     introduction:
-      "From educational explainers to brand films, effective moving imagery relies on rhythm, restraint, and purposeful motion hierarchy.",
+      "Good video comes from clear pacing, clean sound, and simple visual movement.",
     overview:
-      "Note: Proposed IT Training track; cohort confirmation and studio schedule pending official announcement.",
+      "Note: This course is planned; batch dates will be announced when confirmed.",
     skills_covered: [
       "Non-linear timeline organization & pacing",
       "Audio cleanup & rhythmic synchronization",
@@ -860,15 +859,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "ai-emerging-tech",
     title: "Artificial Intelligence",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Foundational AI concepts, structured model workflows, evaluation rigor, and responsible use.",
+      "AI basics, practical workflows, fact-checking, and safe use.",
     short_description:
-      "Editable curriculum track introducing how modern AI systems operate, practical workflow integration, verification discipline, and foundational machine-learning intuition.",
+      "Planned course showing how AI tools work, how to use them well, and how to check their output.",
     introduction:
-      "Artificial Intelligence literacy requires more than casual prompting—it demands understanding where models excel, where they hallucinate or fail, and how to integrate AI responsibly into research and code.",
+      "Using AI well means knowing what it gets right, where it makes mistakes, and how to double-check results for study or work.",
     overview:
-      "Note: Proposed IT Training track editable in Django Admin. Register interest to receive updates when this track opens.",
+      "Note: This course is planned. Register interest to hear when it opens.",
     skills_covered: [
       "Foundational machine-learning & LLM concepts",
       "Structured prompt & context engineering",
@@ -905,15 +904,15 @@ export const MOCK_IT_COURSES: ITCourse[] = [
     category_slug: "ai-emerging-tech",
     title: "Professional IT Skills",
     availability_status: "enquiring",
-    availability_display: "Proposed Track — Register Interest",
+    availability_display: "Planned Course — Register Interest",
     tagline:
-      "Essential digital fluency, structured documentation, spreadsheets, and collaborative tooling.",
+      "Everyday computer skills, documents, spreadsheets, and online safety.",
     short_description:
-      "Editable foundational track covering operating-system fluency, structured spreadsheets, technical documentation, presentation clarity, and digital security hygiene.",
+      "Planned course covering file organization, spreadsheets, clean documents, slides, and basic security.",
     introduction:
-      "Every academic scholar and modern professional benefits from disciplined command over everyday computing environments, quantitative spreadsheets, and clear digital documentation.",
+      "Every student and worker benefits from knowing how to manage files, build clear spreadsheets, and write clean documents.",
     overview:
-      "Note: Proposed IT Training foundational track; schedules and prerequisites remain fully configurable through the institutional CMS.",
+      "Note: This course is planned; schedules will be shared when batches open.",
     skills_covered: [
       "File architecture & operating-system fluency",
       "Quantitative spreadsheets & structured data tables",
@@ -1072,7 +1071,7 @@ export const MOCK_IT_TRAINING_OVERVIEW: CreativeITOverview = {
   division: "IT Training",
   headline: "Create. Innovate. Build Your Future.",
   catalog_notice:
-    "Course categories and syllabus frameworks below represent Cerebral Heights' editable IT Training curriculum architecture. Individual cohorts open upon official institutional confirmation.",
+    "These course categories and outlines show our planned IT Training program. Batches open only after they are officially confirmed.",
   categories: MOCK_IT_CATEGORIES,
   courses: MOCK_IT_COURSES,
   projects: MOCK_STUDENT_PROJECTS,
@@ -1246,17 +1245,17 @@ export const MOCK_ACHIEVEMENTS: Achievement[] = [
   {
     id: 1,
     slug: "board-and-international-examination-archive",
-    title: "Board & International Examination Archive",
+    title: "Exam Results Archive",
     category: "exam_result",
-    category_display: "Examination Milestone",
+    category_display: "Exam Results",
     division: "academic",
     division_display: "Academic Education",
-    year_label: "Archive Framework",
-    recipient_label: "Academic Candidates (IGCSE, O Levels, A Levels & SSC)",
+    year_label: "Coming Soon",
+    recipient_label: "IGCSE, O Levels, A Levels & SSC Students",
     summary:
-      "Dedicated registry for verified examination distinctions. Cerebral Heights publishes individual candidate results only after official board verification and family consent.",
+      "A space for verified exam results. We only publish student results after official confirmation and family permission.",
     details:
-      "Dedicated registry for verified examination distinctions. Cerebral Heights publishes individual candidate results only after official board verification and family consent.",
+      "A space for verified exam results. We only publish student results after official confirmation and family permission.",
     image_url: "/images/program-alevels.jpg",
     is_verified: false,
     is_placeholder: true,
@@ -1265,17 +1264,17 @@ export const MOCK_ACHIEVEMENTS: Achievement[] = [
   {
     id: 2,
     slug: "student-academic-progression-records",
-    title: "Longitudinal Academic Progression Stories",
+    title: "Student Progress Stories",
     category: "success_story",
-    category_display: "Student Progression",
+    category_display: "Student Progress",
     division: "academic",
     division_display: "Academic Education",
-    year_label: "~7 Years Practice",
-    recipient_label: "Primary through Pre-University Learners",
+    year_label: "~7 Years Teaching",
+    recipient_label: "Primary to A Level Students",
     summary:
-      "Documenting verified student journeys across foundational mathematics, sciences, and languages—curated without exaggerated claims.",
+      "Real student progress across math, science, and languages—shared honestly without exaggerated claims.",
     details:
-      "Documenting verified student journeys across foundational mathematics, sciences, and languages—curated without exaggerated claims.",
+      "Real student progress across math, science, and languages—shared honestly without exaggerated claims.",
     image_url: "/images/academic-study.jpg",
     is_verified: false,
     is_placeholder: true,
@@ -1284,17 +1283,17 @@ export const MOCK_ACHIEVEMENTS: Achievement[] = [
   {
     id: 3,
     slug: "it-training-capstone-archive",
-    title: "IT Training Capstone & Portfolio Registry",
+    title: "IT Training Student Projects",
     category: "it_project",
-    category_display: "IT Training Project",
+    category_display: "IT Projects",
     division: "creative_it",
     division_display: "IT Training",
-    year_label: "Upcoming Cohort Archive",
-    recipient_label: "IT Training Participants",
+    year_label: "Upcoming Batches",
+    recipient_label: "IT Training Students",
     summary:
-      "Repository reserved for verified design systems, software builds, and digital media capstones produced in confirmed IT Training cohorts.",
+      "Reserved for real design, web, and media projects built by students in confirmed IT Training batches.",
     details:
-      "Repository reserved for verified design systems, software builds, and digital media capstones produced in confirmed IT Training cohorts.",
+      "Reserved for real design, web, and media projects built by students in confirmed IT Training batches.",
     image_url: "/images/creative-studio.jpg",
     is_verified: false,
     is_placeholder: true,
@@ -1303,17 +1302,17 @@ export const MOCK_ACHIEVEMENTS: Achievement[] = [
   {
     id: 4,
     slug: "competency-and-certification-milestones",
-    title: "Verified Certifications & Academic Recognition",
+    title: "Certificates & Awards",
     category: "certification",
-    category_display: "Certification & Competency",
+    category_display: "Certificates",
     division: "institution",
-    division_display: "Institutional",
-    year_label: "Institutional Registry",
-    recipient_label: "Verified Scholars & Alumni",
+    division_display: "General",
+    year_label: "Archive",
+    recipient_label: "Students & Alumni",
     summary:
-      "Structured archive for externally verified academic awards, olympiad participations, and technical certifications.",
+      "A place for verified awards, competitions, and tech certificates.",
     details:
-      "Structured archive for externally verified academic awards, olympiad participations, and technical certifications.",
+      "A place for verified awards, competitions, and tech certificates.",
     image_url: "/images/campus-library.jpg",
     is_verified: false,
     is_placeholder: true,
@@ -1324,12 +1323,12 @@ export const MOCK_ACHIEVEMENTS: Achievement[] = [
 export const MOCK_TESTIMONIALS: Testimonial[] = [
   {
     id: 1,
-    author_name: "Parent Reflection Slot (Awaiting Verified Consent)",
+    author_name: "Parent Feedback (Coming Soon)",
     role_category: "parent",
     role_category_display: "Parent / Guardian",
-    role_detail: "Parent / Guardian — Academic Division, Dhonia, Dhaka",
+    role_detail: "Parent — Dhonia, Dhaka",
     quote:
-      "Reserved for a verified parent reflection on academic progress, conceptual teaching, and communication at Cerebral Heights. Managed directly in Django Admin once written permission is recorded.",
+      "Reserved for a real parent review once written permission is given.",
     photo_url: "",
     is_verified: false,
     is_placeholder: true,
@@ -1337,12 +1336,12 @@ export const MOCK_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 2,
-    author_name: "Academic Learner Reflection Slot (Awaiting Verified Consent)",
+    author_name: "Student Feedback (Coming Soon)",
     role_category: "academic_student",
     role_category_display: "Academic Student",
-    role_detail: "Secondary / International Curriculum Learner",
+    role_detail: "School / O & A Level Student",
     quote:
-      "Reserved for an authentic student perspective on Mathematics, Science, and language preparation across school, IGCSE, O Level, or A Level study.",
+      "Reserved for a real student review on Math, Science, and language classes at Cerebral Heights.",
     photo_url: "",
     is_verified: false,
     is_placeholder: true,
@@ -1350,12 +1349,12 @@ export const MOCK_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 3,
-    author_name: "IT Training Learner Reflection Slot (Awaiting Verified Consent)",
+    author_name: "IT Learner Feedback (Coming Soon)",
     role_category: "creative_it_student",
     role_category_display: "IT Training Learner",
-    role_detail: "IT Training Participant",
+    role_detail: "IT Training Student",
     quote:
-      "Reserved for verified participant feedback once upcoming IT Training cohorts conclude and publication consent is granted.",
+      "Reserved for real feedback once our upcoming IT Training batches finish.",
     photo_url: "",
     is_verified: false,
     is_placeholder: true,
@@ -1363,12 +1362,12 @@ export const MOCK_TESTIMONIALS: Testimonial[] = [
   },
   {
     id: 4,
-    author_name: "Alumni Perspective Slot (Awaiting Verified Consent)",
+    author_name: "Alumni Feedback (Coming Soon)",
     role_category: "alumni",
     role_category_display: "Alumni",
-    role_detail: "Cerebral Heights Alumnus / Alumna",
+    role_detail: "Former Student",
     quote:
-      "Reserved for verified alumni reflections connecting foundational academic discipline at Cerebral Heights with university and career growth.",
+      "Reserved for a real story from a former student about how Cerebral Heights helped their studies and career.",
     photo_url: "",
     is_verified: false,
     is_placeholder: true,

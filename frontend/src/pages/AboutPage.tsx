@@ -142,7 +142,7 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-6 border border-black p-8 sm:p-12 space-y-5">
             <p className="ch-index-label">04 / Educational Philosophy</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-editorial">
-              First Principles Across Academics & Technology
+              Start With the Basics
             </h2>
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
               {about.educational_philosophy}
@@ -150,9 +150,9 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-6 border border-black bg-ink-50 p-8 sm:p-12 space-y-5">
-            <p className="ch-index-label">05 / Institutional History</p>
+            <p className="ch-index-label">05 / Our History</p>
             <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-editorial">
-              Approximately Seven Years in Dhaka
+              Around Seven Years in Dhaka
             </h2>
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
               {about.institutional_history}
@@ -167,7 +167,7 @@ export const AboutPage: React.FC = () => {
           <div className="max-w-2xl mb-14 space-y-4">
             <p className="ch-index-label">06 / Our Approach</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
-              How Instruction Operates at Cerebral Heights
+              How We Teach at Cerebral Heights
             </h2>
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
               {about.our_approach}

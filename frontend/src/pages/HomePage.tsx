@@ -77,7 +77,7 @@ export const HomePage: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <EditorialLoadingState label="Composing Cerebral Heights editorial index..." />;
+    return <EditorialLoadingState label="Loading page..." />;
   }
 
   if (error || !home) {
@@ -154,7 +154,7 @@ export const HomePage: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[11px] uppercase tracking-index text-ink-500">
-                      Division 01 · Classical Rigor
+                      Division 01 · Academics
                     </span>
                     <span className="font-mono text-xs text-black">Class 4 — A Levels</span>
                   </div>
@@ -178,7 +178,7 @@ export const HomePage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-index text-mint">
                       <span className="h-1.5 w-1.5 bg-mint" />
-                      Division 02 · Modern Capability
+                      Division 02 · Tech Skills
                     </span>
                     <span className="font-mono text-xs text-ink-300">Digital & Technical Skills</span>
                   </div>
@@ -210,10 +210,10 @@ export const HomePage: React.FC = () => {
             {/* Left Index Rail */}
             <div className="lg:col-span-3 space-y-6">
               <div className="lg:sticky lg:top-28 space-y-5">
-                <p className="ch-index-label">02 / Institutional Thesis</p>
+                <p className="ch-index-label">02 / Who We Are</p>
                 <div className="h-[2px] w-10 bg-mint" />
                 <p className="text-xs text-ink-500 leading-relaxed max-w-[220px]">
-                  Approximately seven years of academic teaching in Rasulpur R/A, Dhonia, Dhaka—extended into contemporary digital education.
+                  Around seven years of teaching in Rasulpur R/A, Dhonia, Dhaka—now with practical IT training.
                 </p>
               </div>
             </div>
@@ -240,7 +240,7 @@ export const HomePage: React.FC = () => {
                   to="/about"
                   className="inline-flex items-center gap-2 font-display text-sm font-medium text-black border-b border-black pb-1 hover:border-mint transition-colors"
                 >
-                  <span>Read Our Institutional Story</span>
+                  <span>Read Our Story</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -283,13 +283,13 @@ export const HomePage: React.FC = () => {
         <div className="ch-container py-16 lg:py-24">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-ink-200">
             <div>
-              <p className="ch-index-label mb-3">03 / Dual-Division Architecture</p>
+              <p className="ch-index-label mb-3">03 / Our Two Divisions</p>
               <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial max-w-2xl">
                 {home.divisions_headline}
               </h2>
             </div>
             <p className="text-sm text-ink-600 max-w-sm">
-              Distinct learning environments united by conceptual rigor and clear instructional standards.
+              Two clear programs focused on understanding and practical skills.
             </p>
           </div>
 
@@ -306,10 +306,10 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
                 <h3 className="font-display text-3xl font-semibold tracking-editorial">
-                  Conceptual Mastery & Examination Readiness
+                  Strong Understanding & Exam Prep
                 </h3>
                 <p className="text-ink-600 text-sm sm:text-base leading-relaxed">
-                  Focused on deep conceptual understanding, structured syllabus progression, and calm analytical execution across national school classes and international board examinations.
+                  Focused on clear concepts, planned lessons, and steady practice for school and international exams.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4 pt-2">
@@ -362,16 +362,16 @@ export const HomePage: React.FC = () => {
                   </span>
                 </div>
                 <h3 className="font-display text-3xl font-semibold tracking-editorial text-white">
-                  Practical Digital Craft & Creative Technology
+                  Practical Digital & Tech Skills
                 </h3>
                 <p className="text-ink-300 text-sm sm:text-base leading-relaxed">
-                  Positioned as a contemporary studio initiative developing real digital competence across visual design, software creation, digital media, and applied artificial intelligence.
+                  Hands-on training in graphic design, web development, coding, digital media, and AI tools.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4 pt-2">
                   <div className="border-t border-ink-700 pt-3">
                     <p className="font-mono text-[10px] uppercase tracking-index text-mint mb-2">
-                      Editable Domains
+                      Course Areas
                     </p>
                     <ul className="space-y-1 text-sm font-medium text-white">
                       <li>Graphic & UI/UX Design</li>
@@ -382,12 +382,12 @@ export const HomePage: React.FC = () => {
                   </div>
                   <div className="border-t border-ink-700 pt-3">
                     <p className="font-mono text-[10px] uppercase tracking-index text-mint mb-2">
-                      Learning Mode
+                      How You Learn
                     </p>
                     <ul className="space-y-1 text-sm text-ink-300">
-                      <li>Project-oriented practice</li>
-                      <li>First-principles tooling</li>
-                      <li>Editable cohort tracks</li>
+                      <li>Real project practice</li>
+                      <li>Step-by-step tools</li>
+                      <li>Updated batch schedules</li>
                     </ul>
                   </div>
                 </div>
@@ -623,7 +623,7 @@ export const HomePage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
                     <div className="sm:col-span-7 space-y-3">
                       <span className="font-mono text-[11px] uppercase tracking-index text-ink-400">
-                        Curriculum Domain · Editable Catalogue
+                        Course Category
                       </span>
                       <h3 className="font-display text-3xl font-semibold text-white">
                         {activeCategory.name}
@@ -646,10 +646,10 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-3 pt-4 border-t border-ink-800">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-[11px] uppercase tracking-index text-mint">
-                        Structured Tracks in {activeCategory.name}
+                        Courses in {activeCategory.name}
                       </span>
                       <span className="font-mono text-[10.5px] text-ink-400">
-                        Editable via CMS · Cohort Confirmation Required
+                        Dates announced before batches open
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -682,10 +682,10 @@ export const HomePage: React.FC = () => {
 
                 <div className="border-t border-ink-800 pt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-400">
                   <span>
-                    Courses are published as editable curriculum frameworks and open for enrollment only upon official confirmation.
+                    Courses open for admission only once batch dates are confirmed.
                   </span>
                   <Link to="/it-training" className="text-white hover:text-mint font-medium shrink-0">
-                    All {categories.reduce((acc, c) => acc + c.course_count, 0)} Editable Tracks →
+                    All {categories.reduce((acc, c) => acc + c.course_count, 0)} Courses →
                   </Link>
                 </div>
               </div>
@@ -750,12 +750,12 @@ export const HomePage: React.FC = () => {
         <div className="ch-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3">
-              <p className="ch-index-label">07 / Teaching & Studio Leadership</p>
+              <p className="ch-index-label">07 / Our Teachers</p>
               <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial">
                 Faculty & Trainers
               </h2>
               <p className="text-sm sm:text-base text-ink-600 max-w-2xl">
-                Academic educators, international curriculum specialists, and IT training practitioners. Profiles below reflect departmental seats managed directly through Django Admin without fabricated biographies.
+                Teachers for school classes, IGCSE, O/A Levels, and IT training. Full teacher profiles will be added here as they are confirmed.
               </p>
             </div>
             <Button to="/faculty" variant="black" size="sm" arrow="right">
@@ -808,12 +808,12 @@ export const HomePage: React.FC = () => {
         <div className="ch-container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3">
-              <p className="ch-index-label">08 / Environment & Practice</p>
+              <p className="ch-index-label">08 / Photos & Spaces</p>
               <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial">
                 Campus Life
               </h2>
               <p className="text-sm sm:text-base text-ink-600 max-w-xl">
-                Classrooms, analytical teaching sessions, digital workstations, and workshops at Rasulpur R/A, Dhonia, Dhaka. Select any plate to inspect in full screen.
+                Classrooms, study sessions, computer desks, and workshops in Rasulpur R/A, Dhonia, Dhaka. Click any photo to view it larger.
               </p>
             </div>
             <Button to="/campus-life" variant="outline" size="sm" arrow="up-right">
@@ -886,15 +886,15 @@ export const HomePage: React.FC = () => {
         <div className="ch-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-5">
-              <p className="ch-index-label">09 / Verified Archive</p>
+              <p className="ch-index-label">09 / Verified Records</p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
                 Achievements & Milestones
               </h2>
               <p className="text-sm text-ink-600 leading-relaxed">
-                Cerebral Heights maintains a strict policy of academic integrity: examination distinctions, student projects, and certifications are published exclusively from verified records—never inflated statistics.
+                We only share real, verified exam results, student projects, and awards—never made-up numbers.
               </p>
               <Button to="/achievements" variant="outline" size="sm" arrow="right">
-                Open Achievements Registry
+                View Achievements
               </Button>
             </div>
 
@@ -938,9 +938,9 @@ export const HomePage: React.FC = () => {
         <div className="ch-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-4 space-y-6">
-              <p className="ch-index-label">10 / Community Voices</p>
+              <p className="ch-index-label">10 / Feedback</p>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
-                Perspectives Across Our Community
+                What Our Community Says
               </h2>
               <div className="flex flex-col border-t border-ink-200">
                 {testimonials.map((t, idx) => (
@@ -973,7 +973,7 @@ export const HomePage: React.FC = () => {
                   </span>
                   {activeTestimonial.is_placeholder && (
                     <span className="font-mono text-[10.5px] px-2.5 py-1 border border-ink-300 bg-white text-ink-600">
-                      CMS Consent Slot · No Fabricated Quotes
+                      Coming Soon
                     </span>
                   )}
                 </div>
