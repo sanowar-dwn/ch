@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none" role="img" aria-label="Cerebral Heights">
+  <!-- Architectural Dual-Pillar Emblem (Dark Surface Variant) -->
+  <rect x="1" y="4" width="40" height="40" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M11 14H23V18H15V30H23V34H11V14Z" fill="#FFFFFF"/>
+  <path d="M26 14H30V22H34V14H38V34H34V26H30V34H26V14Z" fill="#FFFFFF"/>
+  <rect x="26" y="4" width="15" height="5" fill="#07ECC5"/>
+  <!-- Precision Geometric Lockup Paths -->
+  <g fill="#FFFFFF">
+    <text x="54" y="23" font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" letter-spacing="1.6">CEREBRAL</text>
+    <text x="54" y="39" font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" letter-spacing="4.2">HEIGHTS</text>
+  </g>
+  <rect x="148" y="33" width="6" height="6" fill="#07ECC5"/>
+</svg>
