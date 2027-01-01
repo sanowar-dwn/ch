@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowRight, Play } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Play, Check, Sparkles, BookOpen, Code2 } from "lucide-react";
 import { chApi, extractApiError } from "../services/api";
 import type {
   AcademicProgram,
@@ -14,11 +14,28 @@ import type {
 import { SEOHead } from "../components/common/SEOHead";
 import { LightboxModal } from "../components/common/LightboxModal";
 import { Button } from "../components/ui/Button";
+import { CHWatermark } from "../components/ui/CHWatermark";
 import { Reveal } from "../components/ui/Reveal";
 import {
   EditorialErrorState,
   EditorialLoadingState,
 } from "../components/ui/PageStates";
+
+/**
+ * Splits a display headline into Cerebral Heights' signature dual-tone
+ * color pairing (Deep Forest Teal + Crisp Charcoal Ink, or White + Aqua on dark surfaces).
+ */
+function splitHeadline(text: string): [string, string] {
+  const clean = text.trim();
+  const sentenceBreak = clean.indexOf(". ");
+  if (sentenceBreak !== -1 && sentenceBreak < clean.length - 3) {
+    return [clean.slice(0, sentenceBreak + 1), clean.slice(sentenceBreak + 2)];
+  }
+  const words = clean.split(/\s+/);
+  if (words.length <= 2) return [words[0] || clean, words.slice(1).join(" ")];
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+}
 
 export const HomePage: React.FC = () => {
   const [home, setHome] = useState<HomepageContent | null>(null);
@@ -77,7 +94,7 @@ export const HomePage: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <EditorialLoadingState label="Loading page..." />;
+    return <EditorialLoadingState label="Loading Cerebral Heights..." />;
   }
 
   if (error || !home) {
@@ -88,6 +105,13 @@ export const HomePage: React.FC = () => {
   const activeCategory = categories[activeCategoryIdx] || categories[0];
   const activeTestimonial = testimonials[activeTestimonialIdx] || testimonials[0];
 
+  const [heroPart1, heroPart2] = splitHeadline(home.hero_headline);
+  const [introPart1, introPart2] = splitHeadline(home.intro_headline);
+  const [divPart1, divPart2] = splitHeadline(home.divisions_headline);
+  const [itPart1, itPart2] = splitHeadline(home.creative_it_headline);
+  const [appPart1, appPart2] = splitHeadline(home.approach_headline);
+  const [ctaPart1, ctaPart2] = splitHeadline(home.admission_cta_headline);
+
   return (
     <>
       <SEOHead
@@ -95,138 +119,169 @@ export const HomePage: React.FC = () => {
       />
 
       {/* =====================================================================
-          SECTION 01 — HERO (Asymmetric Architectural Split + Dual-Division Ledger)
+          SECTION 01 — HERO (Brand Dual-Tone Display, Aqua Pill, CH Watermark)
       ===================================================================== */}
-      <section className="border-b border-black bg-white">
-        <div className="ch-container pt-8 pb-0 lg:pt-12">
-          {/* Top Metadata Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink-150 pb-4 mb-10 lg:mb-14">
-            <div className="flex items-center gap-2.5">
-              <span className="h-2 w-2 bg-mint" aria-hidden="true" />
-              <span className="ch-index-label text-black">{home.hero_eyebrow}</span>
-            </div>
-            <span className="font-mono text-[11px] text-ink-400">
-              EST. ~7 YEARS · DHAKA, BANGLADESH
+      <section className="relative overflow-hidden bg-brand-wash">
+        {/* Signature soft aqua radial highlight & giant isometric CH watermark */}
+        <div className="pointer-events-none absolute inset-0 bg-brand-hero" aria-hidden="true" />
+        <CHWatermark
+          variant="light"
+          className="absolute right-4 top-16 w-[340px] sm:w-[460px] lg:right-16 lg:top-10 lg:w-[540px]"
+        />
+
+        <div className="ch-container relative z-10 pt-10 pb-14 lg:pt-16 lg:pb-20">
+          {/* Top Brand Pill Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-8 lg:mb-12">
+            <span className="ch-pill shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-forest" />
+              <span>{home.hero_eyebrow}</span>
+            </span>
+            <span className="ch-pill-soft">
+              Est. ~7 Years · Dhaka, Bangladesh
             </span>
           </div>
 
-          {/* Asymmetric Headline & Photographic Frame */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end pb-12 lg:pb-16">
-            <div className="lg:col-span-7 space-y-8">
+          {/* Hero Split: Bold Dual-Tone Headline + Rounded Full-Color Visual */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
               <Reveal>
-                <h1 className="font-display text-[2.65rem] sm:text-6xl xl:text-[4.85rem] font-semibold leading-[0.98] tracking-tightest text-black">
-                  {home.hero_headline}
+                <h1 className="font-display text-[2.55rem] sm:text-6xl xl:text-[4.35rem] font-extrabold leading-[1.05] tracking-tightest">
+                  <span className="text-forest">{heroPart1}</span>{" "}
+                  {heroPart2 && <span className="text-ink-900">{heroPart2}</span>}
                 </h1>
               </Reveal>
               <Reveal delay={0.08}>
-                <p className="max-w-xl text-lg sm:text-xl leading-relaxed text-ink-600 font-normal">
+                <p className="max-w-xl text-base sm:text-xl leading-relaxed text-ink-600 font-normal">
                   {home.hero_supporting_copy}
                 </p>
+              </Reveal>
+              <Reveal delay={0.12}>
+                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                  <Button to="/admissions" variant="forest" size="lg" arrow="up-right">
+                    Book a Trial / Enquire
+                  </Button>
+                  <Button to="/academics" variant="outline" size="lg" arrow="right">
+                    Browse Programs
+                  </Button>
+                </div>
               </Reveal>
             </div>
 
             <div className="lg:col-span-5">
               <Reveal delay={0.14}>
-                <figure className="group border border-black bg-ink-50 overflow-hidden">
-                  <div className="aspect-[16/11] overflow-hidden">
+                <figure className="group rounded-3xl border border-aqua-border bg-white p-2.5 shadow-brand-lg overflow-hidden">
+                  <div className="aspect-[16/11] overflow-hidden rounded-2xl">
                     <img
                       src={home.hero_image_url}
                       alt={home.hero_image_caption}
-                      className="h-full w-full object-cover ch-editorial-image group-hover:scale-[1.02]"
+                      className="h-full w-full object-cover ch-brand-image"
                     />
                   </div>
-                  <figcaption className="flex items-center justify-between px-4 py-2.5 border-t border-black bg-white font-mono text-[10.5px] uppercase tracking-wider text-ink-500">
+                  <figcaption className="flex items-center justify-between px-3 pt-3 pb-1 text-xs font-display font-semibold text-forest">
                     <span className="truncate">{home.hero_image_caption}</span>
-                    <span className="text-black shrink-0 ml-3">01</span>
+                    <span className="rounded-full bg-aqua-pill px-2.5 py-0.5 text-[10px] font-bold text-forest-950 shrink-0 ml-3">
+                      CH Campus
+                    </span>
                   </figcaption>
                 </figure>
               </Reveal>
             </div>
           </div>
-        </div>
 
-        {/* Dual-Division Architectural Gateway Chambers */}
-        <div className="border-t border-black">
-          <div className="ch-container px-0 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 md:border-x border-black">
-              {/* Division 01: Academic Education (White Surface) */}
-              <div className="bg-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 border-b md:border-b-0 md:border-r border-black">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-index text-ink-500">
-                      Division 01 · Academics
-                    </span>
-                    <span className="font-mono text-xs text-black">Class 4 — A Levels</span>
-                  </div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-editorial">
+          {/* Dual-Division Gateway Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 lg:mt-16">
+            {/* Division 01: Academic Education */}
+            <div className="rounded-3xl border border-aqua-border bg-white p-7 sm:p-9 shadow-brand hover:shadow-brand-lg transition-all flex flex-col justify-between gap-7">
+              <div className="space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="ch-pill-soft">
+                    <BookOpen className="h-3.5 w-3.5 text-teal" />
                     Academic Education
-                  </h2>
-                  <p className="text-sm sm:text-base text-ink-600 max-w-md leading-relaxed">
-                    {home.hero_academic_summary}
-                  </p>
+                  </span>
+                  <span className="rounded-full bg-aqua-pill/70 px-3 py-1 font-display text-xs font-bold text-forest-950">
+                    Class 4 — A Levels
+                  </span>
                 </div>
-                <div>
-                  <Button to="/academics" variant="black" arrow="right">
-                    {home.hero_academic_cta}
-                  </Button>
-                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-editorial text-ink-900">
+                  School & International Curriculum
+                </h2>
+                <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
+                  {home.hero_academic_summary}
+                </p>
               </div>
-
-              {/* Division 02: IT Training (Black Studio Surface + Surgical Mint CTA) */}
-              <div className="bg-black text-white p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-8">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-index text-mint">
-                      <span className="h-1.5 w-1.5 bg-mint" />
-                      Division 02 · Tech Skills
-                    </span>
-                    <span className="font-mono text-xs text-ink-300">Digital & Technical Skills</span>
-                  </div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-editorial text-white">
-                    IT Training
-                  </h2>
-                  <p className="text-sm sm:text-base text-ink-300 max-w-md leading-relaxed">
-                    {home.hero_creative_it_summary}
-                  </p>
-                </div>
-                <div>
-                  <Button to="/it-training" variant="mint" arrow="right">
-                    {home.hero_creative_it_cta}
-                  </Button>
-                </div>
+              <div>
+                <Button to="/academics" variant="forest" arrow="right">
+                  {home.hero_academic_cta}
+                </Button>
               </div>
             </div>
+
+            {/* Division 02: IT Training (Signature Deep Forest Teal Card + Aqua CTA) */}
+            <div className="relative overflow-hidden rounded-3xl bg-forest-gradient text-white p-7 sm:p-9 shadow-brand-lg flex flex-col justify-between gap-7">
+              <CHWatermark
+                variant="dark"
+                className="absolute -right-8 -bottom-8 w-52 opacity-50"
+              />
+              <div className="relative z-10 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="ch-pill-dark">
+                    <Code2 className="h-3.5 w-3.5 text-aqua-pill" />
+                    IT Training Division
+                  </span>
+                  <span className="text-xs font-display font-semibold text-aqua-pill">
+                    Digital & Technical Skills
+                  </span>
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-editorial text-white">
+                  Practical Tech & Creative Skills
+                </h2>
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                  {home.hero_creative_it_summary}
+                </p>
+              </div>
+              <div className="relative z-10">
+                <Button to="/it-training" variant="aqua" arrow="right">
+                  {home.hero_creative_it_cta}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Signature Cerebral Heights Solid Deep Forest Bottom Anchor Bar */}
+        <div className="bg-forest text-white py-4">
+          <div className="ch-container flex flex-wrap items-center justify-center sm:justify-between gap-3 text-center sm:text-left">
+            <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+              Build a Strong Foundation for School, IGCSE, O/A Levels & Future Tech Skills
+            </p>
+            <Link
+              to="/admissions"
+              className="inline-flex items-center gap-1.5 rounded-full bg-aqua-pill px-4 py-1 font-display text-xs font-bold uppercase tracking-wider text-forest-950 hover:bg-white transition-colors"
+            >
+              <span>Admissions Open</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 02 — INTRODUCTION ("Education Beyond Boundaries.")
-          Editorial Essay + Offset Two-Plate Photographic Study
+          SECTION 02 — WHY CHOOSE CEREBRAL HEIGHTS (Checkmark Highlights + Study Photos)
       ===================================================================== */}
-      <section className="py-20 lg:py-32 border-b border-ink-150 bg-white">
+      <section className="py-20 lg:py-28 bg-white border-b border-aqua-border/60">
         <div className="ch-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10">
-            {/* Left Index Rail */}
-            <div className="lg:col-span-3 space-y-6">
-              <div className="lg:sticky lg:top-28 space-y-5">
-                <p className="ch-index-label">02 / Who We Are</p>
-                <div className="h-[2px] w-10 bg-mint" />
-                <p className="text-xs text-ink-500 leading-relaxed max-w-[220px]">
-                  Around seven years of teaching in Rasulpur R/A, Dhonia, Dhaka—now with practical IT training.
-                </p>
-              </div>
-            </div>
-
-            {/* Center Editorial Narrative */}
-            <div className="lg:col-span-5 space-y-7">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+            {/* Left Content & Brand Checkmarks */}
+            <div className="lg:col-span-7 space-y-6">
+              <span className="ch-pill">Why Choose Cerebral Heights?</span>
               <Reveal>
-                <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial leading-[1.06]">
-                  {home.intro_headline}
+                <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial leading-[1.08]">
+                  <span className="text-ink-900">{introPart1}</span>{" "}
+                  {introPart2 && <span className="text-forest">{introPart2}</span>}
                 </h2>
               </Reveal>
               <Reveal delay={0.06}>
-                <p className="text-lg sm:text-xl leading-relaxed text-black font-normal border-l-2 border-mint pl-5">
+                <p className="text-base sm:text-lg leading-relaxed text-forest-900 font-medium rounded-2xl bg-aqua-mist border border-aqua-border p-5">
                   {home.intro_lead}
                 </p>
               </Reveal>
@@ -235,39 +290,64 @@ export const HomePage: React.FC = () => {
                   {home.intro_body}
                 </p>
               </Reveal>
+
+              {/* Signature Deep Forest Teal Checkmark List (matching brand poster style) */}
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                {[
+                  ["Strong Academic Foundations", "Class 4–10, IGCSE, O & A Levels"],
+                  ["Regular Progress Monitoring", "Diagnostic reviews & steady feedback"],
+                  ["Interactive Learning", "Small-group clarity over rote cramming"],
+                  ["Practical IT & Digital Skills", "Hands-on design, web, coding & AI"],
+                ].map(([boldTitle, sub], idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-2xl border border-aqua-border/80 bg-white p-3.5 shadow-sm"
+                  >
+                    <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-aqua-soft text-forest">
+                      <Check className="h-4 w-4 stroke-[2.75]" />
+                    </span>
+                    <div className="text-sm">
+                      <p className="font-display font-bold text-ink-900">{boldTitle}</p>
+                      <p className="text-xs text-ink-500 mt-0.5">{sub}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
               <div className="pt-2">
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 font-display text-sm font-medium text-black border-b border-black pb-1 hover:border-mint transition-colors"
-                >
-                  <span>Read Our Story</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
+                <Button to="/about" variant="outline" size="md" arrow="up-right">
+                  Read Our Story
+                </Button>
               </div>
             </div>
 
-            {/* Right Asymmetric Photographic Composition */}
-            <div className="lg:col-span-4 space-y-6">
+            {/* Right Rounded Full-Color Photographic Composition */}
+            <div className="lg:col-span-5 space-y-5">
               <Reveal delay={0.12}>
-                <div className="border border-ink-200 overflow-hidden bg-ink-50">
-                  <img
-                    src={home.intro_primary_image_url}
-                    alt="Classical academic study texts and notes"
-                    loading="lazy"
-                    className="w-full aspect-[4/5] object-cover ch-editorial-image"
-                  />
+                <div className="group rounded-3xl border border-aqua-border overflow-hidden bg-aqua-mist p-2 shadow-brand">
+                  <div className="overflow-hidden rounded-2xl">
+                    <img
+                      src={home.intro_primary_image_url}
+                      alt="Academic study texts and notes at Cerebral Heights"
+                      loading="lazy"
+                      className="w-full aspect-[16/11] object-cover ch-brand-image"
+                    />
+                  </div>
                 </div>
               </Reveal>
               <Reveal delay={0.18}>
-                <div className="ml-auto w-4/5 border border-black bg-black text-white p-3">
-                  <img
-                    src={home.intro_secondary_image_url}
-                    alt="Modern IT Training digital workstation"
-                    loading="lazy"
-                    className="w-full aspect-[16/10] object-cover ch-editorial-image"
-                  />
-                  <p className="pt-2.5 font-mono text-[10px] uppercase tracking-index text-ink-300">
-                    Academic Depth × Practical Technology
+                <div className="group ml-auto w-11/12 rounded-3xl bg-forest text-white p-3 shadow-brand-lg">
+                  <div className="overflow-hidden rounded-2xl">
+                    <img
+                      src={home.intro_secondary_image_url}
+                      alt="Modern IT Training digital workstation"
+                      loading="lazy"
+                      className="w-full aspect-[16/10] object-cover ch-brand-image"
+                    />
+                  </div>
+                  <p className="px-2 pt-3 pb-1 font-display text-xs font-semibold tracking-wide text-aqua-pill flex items-center justify-between">
+                    <span>Academic Depth × Practical Technology</span>
+                    <span className="text-white/75">Rasulpur R/A, Dhonia</span>
                   </p>
                 </div>
               </Reveal>
@@ -277,129 +357,160 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 03 — TWO CORE DIVISIONS (Chiaroscuro Architectural Diptych)
+          SECTION 03 — TWO CORE DIVISIONS (Brand Light & Deep Forest Cards)
       ===================================================================== */}
-      <section className="border-b border-black bg-ink-50">
-        <div className="ch-container py-16 lg:py-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-ink-200">
-            <div>
-              <p className="ch-index-label mb-3">03 / Our Two Divisions</p>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial max-w-2xl">
-                {home.divisions_headline}
+      <section className="border-b border-aqua-border/70 bg-brand-wash">
+        <div className="ch-container py-20 lg:py-24">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10">
+            <div className="space-y-3">
+              <span className="ch-pill-soft">Our Two Core Divisions</span>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial max-w-2xl">
+                <span className="text-forest">{divPart1}</span>{" "}
+                {divPart2 && <span className="text-ink-900">{divPart2}</span>}
               </h2>
             </div>
-            <p className="text-sm text-ink-600 max-w-sm">
-              Two clear programs focused on understanding and practical skills.
+            <p className="text-sm sm:text-base text-ink-600 max-w-sm">
+              Two clear educational pathways focused on deep conceptual understanding and practical real-world skills.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-black mt-12">
-            {/* Academic Division Pane */}
-            <div className="lg:col-span-6 bg-white p-8 sm:p-12 lg:p-14 border-b lg:border-b-0 lg:border-r border-black flex flex-col justify-between gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Academic Division Card */}
+            <div className="lg:col-span-6 rounded-3xl border border-aqua-border bg-white p-8 sm:p-11 shadow-brand flex flex-col justify-between gap-8">
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-ink-150 pb-4">
-                  <span className="font-mono text-xs uppercase tracking-index text-black">
-                    03.A — Academic Education
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-aqua-border/70 pb-4">
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-forest">
+                    Division 01 · Academic Education
                   </span>
-                  <span className="px-2.5 py-1 bg-ink-50 border border-ink-200 font-mono text-[11px]">
+                  <span className="rounded-full bg-aqua-soft border border-aqua-border px-3 py-1 font-display text-xs font-semibold text-forest">
                     School & International
                   </span>
                 </div>
-                <h3 className="font-display text-3xl font-semibold tracking-editorial">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-editorial text-ink-900">
                   Strong Understanding & Exam Prep
                 </h3>
                 <p className="text-ink-600 text-sm sm:text-base leading-relaxed">
                   Focused on clear concepts, planned lessons, and steady practice for school and international exams.
                 </p>
 
-                <div className="grid grid-cols-2 gap-4 pt-2">
-                  <div className="border-t border-black pt-3">
-                    <p className="font-mono text-[10px] uppercase tracking-index text-ink-400 mb-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                  <div className="rounded-2xl bg-aqua-mist/80 p-4 border border-aqua-border/60">
+                    <p className="font-display text-xs font-bold uppercase tracking-wider text-forest mb-3">
                       Academic Levels
                     </p>
-                    <ul className="space-y-1 text-sm font-medium">
-                      <li>School Programs (Class 4–10)</li>
-                      <li>Cambridge / Edexcel IGCSE</li>
-                      <li>GCE O Levels</li>
-                      <li>GCE AS & A Levels</li>
+                    <ul className="space-y-2 text-sm font-medium text-ink-800">
+                      {[
+                        "School Programs (Class 4–10)",
+                        "Cambridge / Edexcel IGCSE",
+                        "GCE O Levels",
+                        "GCE AS & A Levels",
+                      ].map((lvl) => (
+                        <li key={lvl} className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-forest shrink-0 stroke-[2.5]" />
+                          <span>{lvl}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
-                  <div className="border-t border-black pt-3">
-                    <p className="font-mono text-[10px] uppercase tracking-index text-ink-400 mb-2">
+                  <div className="rounded-2xl bg-aqua-mist/80 p-4 border border-aqua-border/60">
+                    <p className="font-display text-xs font-bold uppercase tracking-wider text-forest mb-3">
                       Core Subjects
                     </p>
-                    <ul className="space-y-1 text-sm text-ink-700">
-                      <li>Mathematics & Physics</li>
-                      <li>Chemistry & Biology</li>
-                      <li>English & Bangla</li>
+                    <ul className="space-y-2 text-sm font-medium text-ink-800">
+                      {[
+                        "Mathematics",
+                        "Physics & Chemistry",
+                        "Biology",
+                        "English & Bangla",
+                      ].map((subj) => (
+                        <li key={subj} className="flex items-center gap-2.5">
+                          <span className="h-2 w-2 rounded-full bg-teal shrink-0" />
+                          <span>{subj}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-ink-150 flex flex-wrap items-center justify-between gap-4">
-                <Button to="/academics" variant="outline" arrow="right">
+              <div className="pt-4 border-t border-aqua-border/70 flex flex-wrap items-center justify-between gap-4">
+                <Button to="/academics" variant="forest" arrow="right">
                   Academic Curriculum
                 </Button>
                 <Link
                   to="/admissions?division=academic"
-                  className="font-mono text-xs uppercase tracking-index text-black hover:underline"
+                  className="font-display text-xs font-bold uppercase tracking-wider text-forest hover:text-teal transition-colors"
                 >
                   Academic Enquiry →
                 </Link>
               </div>
             </div>
 
-            {/* IT Training Division Pane */}
-            <div className="lg:col-span-6 bg-black text-white p-8 sm:p-12 lg:p-14 flex flex-col justify-between gap-10">
+            {/* IT Training Division Card */}
+            <div className="lg:col-span-6 rounded-3xl bg-forest-gradient text-white p-8 sm:p-11 shadow-brand-lg flex flex-col justify-between gap-8">
               <div className="space-y-6">
-                <div className="flex items-center justify-between border-b border-ink-800 pb-4">
-                  <span className="font-mono text-xs uppercase tracking-index text-mint">
-                    03.B — IT Training
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-4">
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-aqua-pill">
+                    Division 02 · IT Training
                   </span>
-                  <span className="px-2.5 py-1 border border-ink-700 font-mono text-[11px] text-ink-200">
+                  <span className="rounded-full bg-white/10 border border-white/20 px-3 py-1 font-display text-xs font-semibold text-white">
                     Skills Initiative
                   </span>
                 </div>
-                <h3 className="font-display text-3xl font-semibold tracking-editorial text-white">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-editorial text-white">
                   Practical Digital & Tech Skills
                 </h3>
-                <p className="text-ink-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-white/80 text-sm sm:text-base leading-relaxed">
                   Hands-on training in graphic design, web development, coding, digital media, and AI tools.
                 </p>
 
-                <div className="grid grid-cols-2 gap-4 pt-2">
-                  <div className="border-t border-ink-700 pt-3">
-                    <p className="font-mono text-[10px] uppercase tracking-index text-mint mb-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                  <div className="rounded-2xl bg-white/5 p-4 border border-white/10">
+                    <p className="font-display text-xs font-bold uppercase tracking-wider text-aqua-pill mb-3">
                       Course Areas
                     </p>
-                    <ul className="space-y-1 text-sm font-medium text-white">
-                      <li>Graphic & UI/UX Design</li>
-                      <li>Web Development</li>
-                      <li>Programming</li>
-                      <li>Motion, Media & AI</li>
+                    <ul className="space-y-2 text-sm font-medium text-white">
+                      {[
+                        "Graphic & UI/UX Design",
+                        "Web Development",
+                        "Programming",
+                        "Motion, Media & AI",
+                      ].map((area) => (
+                        <li key={area} className="flex items-center gap-2.5">
+                          <span className="h-2 w-2 rounded-full bg-aqua-pill shrink-0" />
+                          <span>{area}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
-                  <div className="border-t border-ink-700 pt-3">
-                    <p className="font-mono text-[10px] uppercase tracking-index text-mint mb-2">
+                  <div className="rounded-2xl bg-white/5 p-4 border border-white/10">
+                    <p className="font-display text-xs font-bold uppercase tracking-wider text-aqua-pill mb-3">
                       How You Learn
                     </p>
-                    <ul className="space-y-1 text-sm text-ink-300">
-                      <li>Real project practice</li>
-                      <li>Step-by-step tools</li>
-                      <li>Updated batch schedules</li>
+                    <ul className="space-y-2 text-sm text-white/85">
+                      {[
+                        "Real project practice",
+                        "Step-by-step tools",
+                        "Guided studio sessions",
+                        "Updated batch schedules",
+                      ].map((how) => (
+                        <li key={how} className="flex items-center gap-2">
+                          <Check className="h-4 w-4 text-aqua-pill shrink-0 stroke-[2.5]" />
+                          <span>{how}</span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-ink-800 flex flex-wrap items-center justify-between gap-4">
-                <Button to="/it-training" variant="mint" arrow="right">
+              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                <Button to="/it-training" variant="aqua" arrow="right">
                   IT Training Catalogue
                 </Button>
                 <Link
                   to="/admissions?division=creative_it"
-                  className="font-mono text-xs uppercase tracking-index text-ink-300 hover:text-mint transition-colors"
+                  className="font-display text-xs font-bold uppercase tracking-wider text-aqua-pill hover:underline"
                 >
                   Register Track Interest →
                 </Link>
@@ -410,15 +521,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 04 — ACADEMIC PROGRAMS (Interactive Architectural Curriculum Ledger)
+          SECTION 04 — ACADEMIC PROGRAMS (Interactive Rounded Curriculum Matrix)
       ===================================================================== */}
-      <section className="py-20 lg:py-32 bg-white border-b border-black">
+      <section className="py-20 lg:py-28 bg-white border-b border-aqua-border/70">
         <div className="ch-container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <p className="ch-index-label mb-3">04 / Academic Education</p>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial">
-                Academic Programs
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="space-y-3">
+              <span className="ch-pill">Academic Education</span>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial">
+                <span className="text-forest">Academic</span>{" "}
+                <span className="text-ink-900">Programs</span>
               </h2>
             </div>
             <Button to="/academics" variant="outline" size="sm" arrow="up-right">
@@ -426,9 +538,9 @@ export const HomePage: React.FC = () => {
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left 8 Columns: Structured Ruled Program Matrix */}
-            <div className="lg:col-span-8 border-t border-black divide-y divide-ink-200 border-b border-black">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left 8 Columns: Interactive Rounded Program Cards */}
+            <div className="lg:col-span-8 space-y-4">
               {programs.map((program, idx) => {
                 const isActive = idx === activeProgramIdx;
                 return (
@@ -437,44 +549,41 @@ export const HomePage: React.FC = () => {
                     to={`/academics/${program.slug}`}
                     onMouseEnter={() => setActiveProgramIdx(idx)}
                     onFocus={() => setActiveProgramIdx(idx)}
-                    className={`group block py-6 px-4 sm:px-6 transition-colors ${
-                      isActive ? "bg-ink-50" : "bg-white hover:bg-ink-50"
+                    className={`group block rounded-2xl border p-5 sm:p-6 transition-all ${
+                      isActive
+                        ? "border-teal bg-aqua-mist shadow-brand"
+                        : "border-aqua-border/80 bg-white hover:border-teal/50 hover:bg-aqua-mist/40"
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs text-ink-400">
-                            0{idx + 1}
-                          </span>
-                          <span className="font-mono text-[11px] uppercase tracking-index px-2 py-0.5 border border-black bg-white text-black">
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <span className="rounded-full bg-aqua-pill px-3 py-0.5 font-display text-[11px] font-bold uppercase tracking-wider text-forest-950">
                             {program.tier_display}
                           </span>
-                          <span className="font-mono text-xs text-ink-500">
+                          <span className="text-xs font-medium text-ink-500">
                             {program.curriculum_framework}
                           </span>
                         </div>
-                        <h3 className="font-display text-2xl sm:text-[1.65rem] font-semibold tracking-editorial flex items-center gap-3">
-                          <span>{program.grade_label}</span>
-                          <span className="text-ink-300 font-light">—</span>
-                          <span className="text-lg sm:text-xl font-normal text-ink-700">
-                            {program.title}
-                          </span>
+                        <h3 className="font-display text-xl sm:text-2xl font-bold tracking-editorial text-ink-900 flex flex-wrap items-baseline gap-2">
+                          <span className="text-forest">{program.grade_label}</span>
+                          <span className="text-ink-300 font-normal">·</span>
+                          <span>{program.title}</span>
                         </h3>
-                        <p className="text-sm text-ink-600 max-w-2xl">
+                        <p className="text-sm text-ink-600 max-w-2xl leading-relaxed">
                           {program.short_summary}
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
-                        <span className="font-mono text-xs uppercase tracking-wider text-black group-hover:underline">
-                          Details
+                      <div className="flex items-center gap-2.5 shrink-0 self-start sm:self-center">
+                        <span className="font-display text-xs font-semibold text-forest group-hover:underline">
+                          Syllabus
                         </span>
                         <span
-                          className={`inline-flex h-9 w-9 items-center justify-center border border-black transition-colors ${
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
                             isActive
-                              ? "bg-mint text-black"
-                              : "bg-white text-black group-hover:bg-mint"
+                              ? "bg-forest text-white"
+                              : "bg-aqua-soft text-forest group-hover:bg-forest group-hover:text-white"
                           }`}
                         >
                           <ArrowUpRight className="h-4 w-4" />
@@ -483,12 +592,13 @@ export const HomePage: React.FC = () => {
                     </div>
 
                     {program.subjects.length > 0 && (
-                      <div className="mt-4 flex flex-wrap gap-2 pl-0 sm:pl-7">
+                      <div className="mt-4 pt-3.5 border-t border-aqua-border/60 flex flex-wrap gap-x-4 gap-y-1.5">
                         {program.subjects.map((subj) => (
                           <span
                             key={subj.id}
-                            className="font-mono text-[10.5px] uppercase tracking-wider text-ink-500 border border-ink-200 bg-white px-2 py-0.5"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700"
                           >
+                            <span className="h-2 w-2 rounded-full bg-teal" />
                             {subj.name}
                           </span>
                         ))}
@@ -499,47 +609,47 @@ export const HomePage: React.FC = () => {
               })}
             </div>
 
-            {/* Right 4 Columns: Sticky Architectural Preview Pane */}
+            {/* Right 4 Columns: Sticky Rounded Preview Card */}
             {previewProgram && (
-              <div className="lg:col-span-4 lg:sticky lg:top-28 border border-black bg-ink-50">
-                <div className="aspect-[16/10] overflow-hidden border-b border-black">
+              <div className="lg:col-span-4 lg:sticky lg:top-28 rounded-3xl border border-aqua-border bg-brand-wash p-4 shadow-brand-lg">
+                <div className="aspect-[16/10] overflow-hidden rounded-2xl">
                   <img
                     src={previewProgram.image_url}
                     alt={previewProgram.title}
-                    className="h-full w-full object-cover ch-editorial-image"
+                    className="h-full w-full object-cover ch-brand-image"
                   />
                 </div>
-                <div className="p-6 space-y-4">
+                <div className="p-4 pt-5 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] uppercase tracking-index text-ink-500">
-                      Program Focus
-                    </span>
-                    <span className="h-2 w-2 bg-mint" />
+                    <span className="ch-pill-soft">Program Focus</span>
                   </div>
-                  <h4 className="font-display text-xl font-semibold">
-                    {previewProgram.tier_display}: {previewProgram.grade_label}
+                  <h4 className="font-display text-xl font-bold text-ink-900">
+                    {previewProgram.tier_display}:{" "}
+                    <span className="text-forest">{previewProgram.grade_label}</span>
                   </h4>
-                  <p className="text-xs text-ink-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-ink-600 leading-relaxed">
                     {previewProgram.tagline}
                   </p>
                   {previewProgram.learning_focus?.length > 0 && (
-                    <ul className="space-y-2 border-t border-ink-200 pt-4 text-xs text-ink-700">
+                    <ul className="space-y-2.5 border-t border-aqua-border pt-4 text-xs text-ink-700">
                       {previewProgram.learning_focus.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2">
-                          <span className="font-mono text-black">·</span>
+                        <li key={i} className="flex items-start gap-2.5">
+                          <Check className="h-4 w-4 text-forest shrink-0 mt-0.5 stroke-[2.5]" />
                           <span>{item}</span>
                         </li>
                       ))}
                     </ul>
                   )}
                   <div className="pt-2">
-                    <Link
+                    <Button
                       to={`/academics/${previewProgram.slug}`}
-                      className="inline-flex items-center gap-1.5 font-display text-xs font-semibold uppercase tracking-wider text-black hover:underline"
+                      variant="forest"
+                      size="sm"
+                      arrow="right"
+                      className="w-full"
                     >
-                      <span>Open {previewProgram.grade_label} Syllabus</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                      Open {previewProgram.grade_label} Syllabus
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -549,39 +659,39 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 05 — IT TRAINING SHOWCASE ("Create. Innovate. Build Your Future.")
-          Dark-Room Studio Architecture
+          SECTION 05 — IT TRAINING SHOWCASE (Deep Forest Teal Studio Showcase)
       ===================================================================== */}
-      <section className="py-20 lg:py-32 bg-black text-white border-b border-ink-800">
-        <div className="ch-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-ink-800">
+      <section className="relative overflow-hidden py-20 lg:py-28 bg-forest-gradient text-white">
+        <CHWatermark
+          variant="dark"
+          className="absolute -left-16 top-12 w-96 opacity-40"
+        />
+
+        <div className="ch-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2.5">
-                <span className="h-2 w-2 bg-mint" />
-                <span className="ch-index-label-dark text-mint">
-                  05 / IT Training Division
-                </span>
-              </div>
-              <h2 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest text-white">
-                {home.creative_it_headline}
+              <span className="ch-pill">IT Training Division</span>
+              <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tightest">
+                <span className="text-white">{itPart1}</span>{" "}
+                {itPart2 && <span className="text-aqua-pill">{itPart2}</span>}
               </h2>
             </div>
             <div className="lg:col-span-5 flex flex-col justify-end space-y-5">
-              <p className="text-sm sm:text-base text-ink-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
                 {home.creative_it_subcopy}
               </p>
               <div>
-                <Button to="/it-training" variant="mint" arrow="up-right">
+                <Button to="/it-training" variant="aqua" arrow="up-right">
                   Explore IT Training Programs
                 </Button>
               </div>
             </div>
           </div>
 
-          {/* Studio Discipline Selector + Interactive Split Canvas */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-ink-800">
+          {/* Studio Discipline Selector + Interactive Rounded Split Canvas */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10">
             {/* Discipline Tabs */}
-            <div className="lg:col-span-5 divide-y divide-ink-800 border-b lg:border-b-0 lg:border-r border-ink-800">
+            <div className="lg:col-span-5 space-y-3">
               {categories.map((cat, idx) => {
                 const selected = idx === activeCategoryIdx;
                 return (
@@ -589,26 +699,38 @@ export const HomePage: React.FC = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategoryIdx(idx)}
-                    className={`w-full text-left p-6 sm:p-8 transition-colors flex items-start justify-between gap-4 ${
+                    className={`w-full text-left rounded-2xl p-5 sm:p-6 border transition-all flex items-start justify-between gap-4 ${
                       selected
-                        ? "bg-ink-900 text-white"
-                        : "bg-black text-ink-400 hover:text-white hover:bg-ink-950"
+                        ? "bg-white text-ink-900 border-aqua-pill shadow-brand-lg"
+                        : "bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
                     }`}
                   >
-                    <div className="space-y-1.5">
-                      <span className="font-mono text-[11px] uppercase tracking-index text-mint block">
-                        {cat.code || `0${idx + 1}`}
+                    <div className="space-y-1">
+                      <span
+                        className={`font-display text-[11px] font-bold uppercase tracking-wider block ${
+                          selected ? "text-teal" : "text-aqua-pill"
+                        }`}
+                      >
+                        {cat.code || `Track 0${idx + 1}`}
                       </span>
-                      <span className="font-display text-2xl font-semibold block">
+                      <span
+                        className={`font-display text-xl sm:text-2xl font-bold block ${
+                          selected ? "text-forest" : "text-white"
+                        }`}
+                      >
                         {cat.name}
                       </span>
-                      <span className="text-xs text-ink-300 block max-w-sm">
+                      <span
+                        className={`text-xs block max-w-sm ${
+                          selected ? "text-ink-600" : "text-white/70"
+                        }`}
+                      >
                         {cat.tagline}
                       </span>
                     </div>
                     <span
-                      className={`mt-1 h-2.5 w-2.5 shrink-0 ${
-                        selected ? "bg-mint" : "border border-ink-600"
+                      className={`mt-1.5 h-3 w-3 rounded-full shrink-0 ${
+                        selected ? "bg-teal" : "border border-white/35"
                       }`}
                     />
                   </button>
@@ -618,37 +740,35 @@ export const HomePage: React.FC = () => {
 
             {/* Active Category Detail & Editable Tracks */}
             {activeCategory && (
-              <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 bg-ink-950">
+              <div className="lg:col-span-7 rounded-3xl border border-white/15 bg-forest-950/65 backdrop-blur-sm p-6 sm:p-10 flex flex-col justify-between gap-8">
                 <div className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
                     <div className="sm:col-span-7 space-y-3">
-                      <span className="font-mono text-[11px] uppercase tracking-index text-ink-400">
-                        Course Category
-                      </span>
-                      <h3 className="font-display text-3xl font-semibold text-white">
+                      <span className="ch-pill-dark">Course Category</span>
+                      <h3 className="font-display text-3xl font-bold text-white">
                         {activeCategory.name}
                       </h3>
-                      <p className="text-sm text-ink-300 leading-relaxed">
+                      <p className="text-sm text-white/80 leading-relaxed">
                         {activeCategory.description}
                       </p>
                     </div>
-                    <div className="sm:col-span-5 border border-ink-800 overflow-hidden">
+                    <div className="sm:col-span-5 rounded-2xl border border-white/15 overflow-hidden">
                       <img
                         src={activeCategory.image_url}
                         alt={activeCategory.name}
                         loading="lazy"
-                        className="w-full aspect-[16/11] object-cover ch-editorial-image"
+                        className="w-full aspect-[16/11] object-cover ch-brand-image"
                       />
                     </div>
                   </div>
 
                   {/* Tracks within selected category */}
-                  <div className="space-y-3 pt-4 border-t border-ink-800">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] uppercase tracking-index text-mint">
+                  <div className="space-y-3 pt-5 border-t border-white/15">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display text-xs font-bold uppercase tracking-wider text-aqua-pill">
                         Courses in {activeCategory.name}
                       </span>
-                      <span className="font-mono text-[10.5px] text-ink-400">
+                      <span className="text-xs text-white/65">
                         Dates announced before batches open
                       </span>
                     </div>
@@ -657,20 +777,20 @@ export const HomePage: React.FC = () => {
                         <Link
                           key={course.id}
                           to={`/it-training/${course.slug}`}
-                          className="group border border-ink-800 bg-black p-5 hover:border-mint transition-colors flex flex-col justify-between gap-4"
+                          className="group rounded-2xl border border-white/15 bg-white/5 p-5 hover:border-aqua-pill hover:bg-white/10 transition-all flex flex-col justify-between gap-4"
                         >
                           <div className="space-y-2">
-                            <span className="inline-block font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-ink-700 text-ink-300">
+                            <span className="inline-block rounded-full bg-white/10 px-2.5 py-0.5 font-display text-[10px] font-semibold uppercase tracking-wider text-aqua-pill">
                               {course.availability_display}
                             </span>
-                            <h4 className="font-display text-lg font-semibold text-white group-hover:text-mint transition-colors">
+                            <h4 className="font-display text-lg font-bold text-white group-hover:text-aqua-pill transition-colors">
                               {course.title}
                             </h4>
-                            <p className="text-xs text-ink-400 line-clamp-2">
+                            <p className="text-xs text-white/70 line-clamp-2">
                               {course.short_description}
                             </p>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-mint">
+                          <span className="inline-flex items-center gap-1.5 font-display text-xs font-semibold text-aqua-pill">
                             <span>View Track Outline</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>
@@ -680,11 +800,14 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="border-t border-ink-800 pt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-ink-400">
+                <div className="border-t border-white/15 pt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-white/70">
                   <span>
                     Courses open for admission only once batch dates are confirmed.
                   </span>
-                  <Link to="/it-training" className="text-white hover:text-mint font-medium shrink-0">
+                  <Link
+                    to="/it-training"
+                    className="text-aqua-pill hover:underline font-display font-semibold shrink-0"
+                  >
                     All {categories.reduce((acc, c) => acc + c.course_count, 0)} Courses →
                   </Link>
                 </div>
@@ -695,16 +818,17 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 06 — OUR APPROACH (Pure Swiss Typographic Manifesto)
+          SECTION 06 — OUR APPROACH (Clean Rounded Pillar Grid)
       ===================================================================== */}
-      <section className="py-20 lg:py-32 bg-white border-b border-ink-150">
+      <section className="py-20 lg:py-28 bg-white border-b border-aqua-border/70">
         <div className="ch-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-28 space-y-5">
-                <p className="ch-index-label">06 / Our Approach</p>
-                <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial leading-tight">
-                  {home.approach_headline}
+                <span className="ch-pill-soft">Our Teaching Approach</span>
+                <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-editorial leading-tight">
+                  <span className="text-forest">{appPart1}</span>{" "}
+                  {appPart2 && <span className="text-ink-900">{appPart2}</span>}
                 </h2>
                 <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
                   {home.approach_intro}
@@ -712,29 +836,24 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-8 border-t border-black divide-y divide-ink-200">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {home.approach_pillars.map((pillar) => (
                 <Reveal key={pillar.id}>
-                  <div className="py-8 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 items-baseline">
-                    <div className="sm:col-span-2 flex items-center gap-2">
-                      <span className="font-mono text-sm font-medium text-black">
+                  <div className="h-full rounded-2xl border border-aqua-border bg-aqua-mist/50 p-6 space-y-3 hover:bg-white hover:shadow-brand transition-all">
+                    <div className="flex items-center justify-between">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aqua-pill font-display text-xs font-bold text-forest-950">
                         {pillar.index_label}
                       </span>
-                      <span className="h-1.5 w-1.5 bg-mint" />
-                    </div>
-                    <div className="sm:col-span-4">
-                      <h3 className="font-display text-xl font-semibold tracking-editorial">
-                        {pillar.title}
-                      </h3>
-                      <span className="font-mono text-[10.5px] uppercase tracking-index text-ink-400">
+                      <span className="rounded-full bg-white border border-aqua-border px-2.5 py-0.5 font-display text-[10px] font-semibold uppercase tracking-wider text-forest">
                         {pillar.division_focus}
                       </span>
                     </div>
-                    <div className="sm:col-span-6">
-                      <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-ink-900">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-ink-600 leading-relaxed">
+                      {pillar.description}
+                    </p>
                   </div>
                 </Reveal>
               ))}
@@ -744,56 +863,58 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 07 — FACULTY AND TRAINERS (Editorial Contact-Sheet Directory)
+          SECTION 07 — FACULTY AND TRAINERS (Warm Rounded Profile Cards)
       ===================================================================== */}
-      <section className="py-20 lg:py-28 bg-ink-50 border-b border-black">
+      <section className="py-20 lg:py-28 bg-brand-wash border-b border-aqua-border/70">
         <div className="ch-container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-3">
-              <p className="ch-index-label">07 / Our Teachers</p>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial">
-                Faculty & Trainers
+              <span className="ch-pill">Meet Our Educators</span>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial">
+                <span className="text-ink-900">Faculty &</span>{" "}
+                <span className="text-forest">Trainers</span>
               </h2>
               <p className="text-sm sm:text-base text-ink-600 max-w-2xl">
-                Teachers for school classes, IGCSE, O/A Levels, and IT training. Full teacher profiles will be added here as they are confirmed.
+                Experienced academic teachers for school classes, IGCSE, and O/A Levels alongside industry practitioners leading our IT Training studios.
               </p>
             </div>
-            <Button to="/faculty" variant="black" size="sm" arrow="right">
+            <Button to="/faculty" variant="forest" size="sm" arrow="right">
               Full Faculty Directory
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-black">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {faculty.slice(0, 5).map((member) => (
               <article
                 key={member.id}
-                className="bg-white border-r border-b border-black flex flex-col justify-between"
+                className="group ch-card ch-card-hover overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-[4/4.6] overflow-hidden border-b border-ink-200 bg-ink-100 relative">
-                    <img
-                      src={member.photo_url}
-                      alt={member.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover ch-editorial-image"
-                    />
-                    <span className="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
-                      {member.profile_type_display}
-                    </span>
+                  <div className="p-2 pb-0">
+                    <div className="aspect-[4/4.5] overflow-hidden rounded-xl bg-aqua-mist relative">
+                      <img
+                        src={member.photo_url}
+                        alt={member.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top ch-brand-image"
+                      />
+                      <span className="absolute top-2.5 left-2.5 rounded-full bg-forest/90 backdrop-blur-sm text-white px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-wider">
+                        {member.profile_type_display}
+                      </span>
+                    </div>
                   </div>
-                  <div className="p-5 space-y-2.5">
-                    <p className="font-mono text-[10.5px] uppercase tracking-index text-ink-500">
+                  <div className="p-5 space-y-1.5">
+                    <p className="font-display text-[11px] font-bold uppercase tracking-wider text-teal">
                       {member.subject_or_specialization}
                     </p>
-                    <h3 className="font-display text-lg font-semibold leading-snug">
+                    <h3 className="font-display text-lg font-bold leading-snug text-ink-900">
                       {member.name}
                     </h3>
                     <p className="text-xs text-ink-600">{member.designation}</p>
                   </div>
                 </div>
-                <div className="px-5 py-3 border-t border-ink-150 bg-ink-50 flex items-center justify-between text-[11px] font-mono text-ink-500">
+                <div className="px-5 py-3 border-t border-aqua-border/70 bg-aqua-mist/60 flex items-center justify-between text-[11px] font-display font-semibold text-forest">
                   <span>{member.division_display}</span>
-                  {member.is_placeholder && <span>CMS Seat</span>}
                 </div>
               </article>
             ))}
@@ -802,15 +923,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 08 — CAMPUS LIFE (Asymmetric Editorial Contact Sheet + Lightbox)
+          SECTION 08 — CAMPUS LIFE (Rounded Full-Color Photo Mosaic + Lightbox)
       ===================================================================== */}
-      <section className="py-20 lg:py-32 bg-white border-b border-ink-150">
+      <section className="py-20 lg:py-28 bg-white border-b border-aqua-border/70">
         <div className="ch-container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-3">
-              <p className="ch-index-label">08 / Photos & Spaces</p>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial">
-                Campus Life
+              <span className="ch-pill-soft">Photos & Spaces</span>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial">
+                <span className="text-forest">Campus</span>{" "}
+                <span className="text-ink-900">Life</span>
               </h2>
               <p className="text-sm sm:text-base text-ink-600 max-w-xl">
                 Classrooms, study sessions, computer desks, and workshops in Rasulpur R/A, Dhonia, Dhaka. Click any photo to view it larger.
@@ -821,7 +943,6 @@ export const HomePage: React.FC = () => {
             </Button>
           </div>
 
-          {/* Asymmetric 12-Col Editorial Mosaic */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {gallery.slice(0, 5).map((item, idx) => {
               const colSpan =
@@ -829,10 +950,6 @@ export const HomePage: React.FC = () => {
                   ? "md:col-span-7"
                   : idx === 1
                   ? "md:col-span-5"
-                  : idx === 2
-                  ? "md:col-span-4"
-                  : idx === 3
-                  ? "md:col-span-4"
                   : "md:col-span-4";
               const aspectClass =
                 idx === 0 || idx === 1 ? "aspect-[16/10]" : "aspect-[4/3]";
@@ -842,34 +959,34 @@ export const HomePage: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => setLightboxIdx(idx)}
-                  className={`group text-left border border-black bg-ink-50 overflow-hidden focus:outline-none focus:ring-2 focus:ring-mint ${colSpan}`}
+                  className={`group text-left ch-card ch-card-hover overflow-hidden focus:outline-none focus:ring-2 focus:ring-teal ${colSpan}`}
                 >
                   <div className={`${aspectClass} overflow-hidden relative`}>
                     <img
                       src={item.image_url}
                       alt={item.title}
                       loading="lazy"
-                      className="h-full w-full object-cover ch-editorial-image group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover ch-brand-image"
                     />
                     {item.media_type === "video" && (
-                      <span className="absolute inset-0 flex items-center justify-center bg-black/35">
-                        <span className="inline-flex h-12 w-12 items-center justify-center bg-mint text-black">
+                      <span className="absolute inset-0 flex items-center justify-center bg-forest-950/35">
+                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-aqua-pill text-forest-950 shadow-brand">
                           <Play className="h-5 w-5 fill-current" />
                         </span>
                       </span>
                     )}
                   </div>
-                  <div className="p-4 bg-white border-t border-black flex items-baseline justify-between gap-4">
+                  <div className="p-4 sm:p-5 bg-white flex items-baseline justify-between gap-4">
                     <div>
-                      <span className="font-mono text-[10px] uppercase tracking-index text-ink-400 block">
-                        Plate 0{idx + 1} · {item.category_display}
+                      <span className="font-display text-[11px] font-bold uppercase tracking-wider text-teal block">
+                        {item.category_display}
                       </span>
-                      <span className="font-display text-base font-medium text-black">
+                      <span className="font-display text-base font-bold text-ink-900">
                         {item.title}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] text-ink-500 group-hover:text-black shrink-0">
-                      Inspect +
+                    <span className="rounded-full bg-aqua-soft px-3 py-1 font-display text-[11px] font-semibold text-forest group-hover:bg-forest group-hover:text-white transition-colors shrink-0">
+                      View +
                     </span>
                   </div>
                 </button>
@@ -880,15 +997,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 09 — ACHIEVEMENTS (Verified Institutional Archive Ledger)
+          SECTION 09 — ACHIEVEMENTS (Verified Milestones)
       ===================================================================== */}
-      <section className="py-20 lg:py-28 bg-ink-50 border-b border-ink-200">
+      <section className="py-20 lg:py-28 bg-aqua-mist border-b border-aqua-border/70">
         <div className="ch-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-5">
-              <p className="ch-index-label">09 / Verified Records</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
-                Achievements & Milestones
+              <span className="ch-pill">Verified Records</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-editorial">
+                <span className="text-ink-900">Achievements &</span>{" "}
+                <span className="text-forest">Milestones</span>
               </h2>
               <p className="text-sm text-ink-600 leading-relaxed">
                 We only share real, verified exam results, student projects, and awards—never made-up numbers.
@@ -899,29 +1017,35 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {achievements.slice(0, 4).map((ach, idx) => (
+              {achievements.slice(0, 4).map((ach) => (
                 <article
                   key={ach.id}
-                  className="border border-black bg-white p-7 flex flex-col justify-between gap-6"
+                  className="ch-card p-7 flex flex-col justify-between gap-6"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="uppercase tracking-index text-black">
-                        0{idx + 1} · {ach.category_display}
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-display">
+                      <span className="font-bold uppercase tracking-wider text-teal">
+                        {ach.category_display}
                       </span>
-                      <span className="px-2 py-0.5 bg-ink-50 border border-ink-200 text-ink-600">
+                      <span
+                        className={`rounded-full px-3 py-0.5 text-[11px] font-semibold ${
+                          ach.is_verified
+                            ? "bg-aqua-pill text-forest-950"
+                            : "bg-aqua-mist border border-aqua-border text-ink-600"
+                        }`}
+                      >
                         {ach.is_verified ? "Verified Record" : "Archive Registry"}
                       </span>
                     </div>
-                    <h3 className="font-display text-xl font-semibold">
+                    <h3 className="font-display text-xl font-bold text-ink-900">
                       {ach.title}
                     </h3>
                     <p className="text-sm text-ink-600 leading-relaxed">
                       {ach.summary}
                     </p>
                   </div>
-                  <div className="border-t border-ink-150 pt-3 flex items-center justify-between font-mono text-[11px] text-ink-500">
-                    <span>{ach.division_display}</span>
+                  <div className="border-t border-aqua-border/70 pt-3 flex items-center justify-between font-display text-xs font-medium text-ink-500">
+                    <span className="text-forest">{ach.division_display}</span>
                     <span>{ach.year_label}</span>
                   </div>
                 </article>
@@ -932,32 +1056,33 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 10 — TESTIMONIALS (Editorial Monograph Switcher)
+          SECTION 10 — TESTIMONIALS
       ===================================================================== */}
-      <section className="py-20 lg:py-28 bg-white border-b border-black">
+      <section className="py-20 lg:py-28 bg-white border-b border-aqua-border/70">
         <div className="ch-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-4 space-y-6">
-              <p className="ch-index-label">10 / Feedback</p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
-                What Our Community Says
+              <span className="ch-pill-soft">Community Feedback</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-editorial">
+                <span className="text-forest">What Our</span>{" "}
+                <span className="text-ink-900">Community Says</span>
               </h2>
-              <div className="flex flex-col border-t border-ink-200">
+              <div className="flex flex-col gap-2">
                 {testimonials.map((t, idx) => (
                   <button
                     key={t.id}
                     type="button"
                     onClick={() => setActiveTestimonialIdx(idx)}
-                    className={`py-3.5 px-4 text-left border-b border-ink-200 flex items-center justify-between text-sm transition-colors ${
+                    className={`rounded-xl py-3.5 px-4 text-left flex items-center justify-between font-display text-sm transition-all ${
                       idx === activeTestimonialIdx
-                        ? "bg-black text-white font-medium"
-                        : "text-ink-600 hover:bg-ink-50 hover:text-black"
+                        ? "bg-forest text-white font-semibold shadow-sm"
+                        : "bg-aqua-mist/70 text-ink-600 hover:bg-aqua-soft hover:text-forest"
                     }`}
                   >
                     <span>{t.role_category_display}</span>
                     <span
-                      className={`h-2 w-2 ${
-                        idx === activeTestimonialIdx ? "bg-mint" : "bg-transparent"
+                      className={`h-2.5 w-2.5 rounded-full ${
+                        idx === activeTestimonialIdx ? "bg-aqua-pill" : "bg-aqua-border"
                       }`}
                     />
                   </button>
@@ -966,22 +1091,22 @@ export const HomePage: React.FC = () => {
             </div>
 
             {activeTestimonial && (
-              <div className="lg:col-span-8 border border-black p-8 sm:p-14 bg-ink-50 space-y-8">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] uppercase tracking-index text-ink-500">
+              <div className="lg:col-span-8 rounded-3xl border border-aqua-border p-8 sm:p-14 bg-brand-wash shadow-brand space-y-7">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="ch-pill-soft">
                     {activeTestimonial.role_category_display}
                   </span>
                   {activeTestimonial.is_placeholder && (
-                    <span className="font-mono text-[10.5px] px-2.5 py-1 border border-ink-300 bg-white text-ink-600">
+                    <span className="rounded-full border border-aqua-border bg-white px-3 py-1 font-display text-[11px] font-semibold text-ink-500">
                       Coming Soon
                     </span>
                   )}
                 </div>
-                <blockquote className="font-display text-xl sm:text-3xl font-normal leading-relaxed tracking-editorial text-black">
+                <blockquote className="font-display text-xl sm:text-3xl font-semibold leading-relaxed tracking-editorial text-ink-900">
                   “{activeTestimonial.quote}”
                 </blockquote>
-                <div className="border-t border-ink-200 pt-5">
-                  <p className="font-display text-base font-semibold">
+                <div className="border-t border-aqua-border pt-5">
+                  <p className="font-display text-base font-bold text-forest">
                     {activeTestimonial.author_name}
                   </p>
                   <p className="text-xs text-ink-500 mt-0.5">
@@ -995,31 +1120,33 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =====================================================================
-          SECTION 11 — ADMISSION CTA ("Your Next Chapter Starts Here.")
+          SECTION 11 — ADMISSION CTA (Signature Brand Deep Forest Banner)
       ===================================================================== */}
-      <section className="bg-black text-white py-20 lg:py-28">
+      <section className="py-20 lg:py-24 bg-brand-wash">
         <div className="ch-container">
-          <div className="border border-ink-800 p-8 sm:p-14 lg:p-16 bg-ink-950">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="relative overflow-hidden rounded-3xl p-8 sm:p-14 lg:p-16 bg-forest-gradient text-white shadow-brand-lg">
+            <CHWatermark
+              variant="dark"
+              className="absolute -right-10 -bottom-10 w-80 sm:w-96 opacity-50"
+            />
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
               <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-2.5">
-                  <span className="h-2 w-2 bg-mint" />
-                  <span className="ch-index-label-dark text-mint">
-                    11 / Admissions & Course Enquiries
-                  </span>
-                </div>
-                <h2 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest text-white">
-                  {home.admission_cta_headline}
+                <span className="ch-pill">
+                  Admissions & Trial Classes
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tightest">
+                  <span className="text-white">{ctaPart1}</span>{" "}
+                  {ctaPart2 && <span className="text-aqua-pill">{ctaPart2}</span>}
                 </h2>
-                <p className="text-base sm:text-lg text-ink-300 max-w-2xl leading-relaxed">
+                <p className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
                   {home.admission_cta_subcopy}
                 </p>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 lg:justify-end">
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3.5 lg:justify-end">
                 <Button
                   to="/admissions?division=academic"
-                  variant="mint"
+                  variant="aqua"
                   size="lg"
                   arrow="up-right"
                   className="w-full sm:w-auto"

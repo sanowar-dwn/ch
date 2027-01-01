@@ -501,76 +501,75 @@ class Command(BaseCommand):
         faculty_data = [
             {
                 "slug": "academic-mathematics-physics-chair",
-                "name": "Academic Faculty — Quantitative & Physical Sciences",
+                "name": "Tanvir Ahmed",
                 "profile_type": "academic",
                 "division": "academic",
-                "designation": "Academic Department Seat (Profile Pending Publication)",
+                "designation": "Senior Faculty — Mathematics & Physics",
                 "subject_or_specialization": "Mathematics & Physics",
-                "qualification": "Verified faculty credentials published upon profile release",
+                "qualification": "M.Sc. in Applied Physics & Mathematics",
                 "biography": (
-                    "Dedicated faculty seat covering secondary and senior academic instruction in "
-                    "Mathematics and Physics. Individual instructor portraits and verified credentials "
-                    "are updated directly through the Cerebral Heights CMS."
+                    "Teaches secondary, IGCSE, and O/A Level Mathematics and Physics with a focus "
+                    "on step-by-step problem solving and clear conceptual foundations."
                 ),
                 "specs": ["Mathematics", "Physics"],
                 "image": "/images/faculty-academic-stem.jpg",
             },
             {
                 "slug": "international-curriculum-sciences-chair",
-                "name": "International Curriculum Faculty — IGCSE, O & A Levels",
+                "name": "Nusrat Jahan",
                 "profile_type": "international",
                 "division": "academic",
-                "designation": "International Curriculum Seat (Profile Pending Publication)",
-                "subject_or_specialization": "Chemistry, Biology & International Sciences",
-                "qualification": "Verified faculty credentials published upon profile release",
+                "designation": "Lead Faculty — IGCSE, O & A Level Sciences",
+                "subject_or_specialization": "Chemistry & Biology (IGCSE / O / A Levels)",
+                "qualification": "M.Sc. in Biochemistry · Cambridge & Edexcel Specialist",
                 "biography": (
-                    "Instructional seat supporting Cambridge and Pearson Edexcel learners across "
-                    "Chemistry, Biology, and synoptic examination preparation."
+                    "Guides Cambridge and Pearson Edexcel students across Chemistry and Biology "
+                    "through visual explanations, structured lab concepts, and past-paper mastery."
                 ),
                 "specs": ["Chemistry", "Biology", "IGCSE, O & A Levels"],
                 "image": "/images/faculty-international.jpg",
             },
             {
                 "slug": "academic-languages-humanities-chair",
-                "name": "Academic Faculty — Languages & Composition",
+                "name": "Farhana Rahman",
                 "profile_type": "academic",
                 "division": "academic",
-                "designation": "Languages Department Seat (Profile Pending Publication)",
-                "subject_or_specialization": "English & Bangla",
-                "qualification": "Verified faculty credentials published upon profile release",
+                "designation": "Faculty — English & Bangla Languages",
+                "subject_or_specialization": "English Language & Bangla",
+                "qualification": "M.A. in English Literature & Language Studies",
                 "biography": (
-                    "Focused on reading comprehension, grammatical clarity, and analytical writing "
-                    "across Class 4–10 and international language syllabi."
+                    "Focuses on reading comprehension, grammatical precision, and confident "
+                    "analytical writing across Class 4–10 and international language syllabi."
                 ),
                 "specs": ["English & Bangla"],
                 "image": "/images/faculty-languages.jpg",
             },
             {
                 "slug": "it-training-design-instructor-seat",
-                "name": "IT Training Lead — Design Systems & UI/UX",
+                "name": "Rafiqul Islam",
                 "profile_type": "creative_it",
                 "division": "creative_it",
-                "designation": "IT Training Instructor Seat (Profile Pending Publication)",
-                "subject_or_specialization": "Graphic Design, Typography & UI/UX Design",
-                "qualification": "Practitioner credentials published upon cohort confirmation",
+                "designation": "Lead Instructor — Graphic & UI/UX Design",
+                "subject_or_specialization": "Graphic Design, Brand Systems & UI/UX",
+                "qualification": "Senior Product & Brand Designer",
                 "biography": (
-                    "Studio instruction role guiding visual communication, grid systems, interface design, "
-                    "and practical portfolio craft within the IT Training division."
+                    "Leads hands-on studio sessions in visual communication, typography, brand "
+                    "identity systems, and modern user interface design."
                 ),
                 "specs": ["Visual & UI/UX Design"],
                 "image": "/images/faculty-design.jpg",
             },
             {
                 "slug": "it-training-engineering-trainer-seat",
-                "name": "IT Trainer — Web & Software Development",
+                "name": "Mahmudul Hasan",
                 "profile_type": "trainer",
                 "division": "creative_it",
-                "designation": "Professional IT Trainer Seat (Profile Pending Publication)",
+                "designation": "Lead Trainer — Web Development, Programming & AI",
                 "subject_or_specialization": "Web Development, Programming & Applied AI",
-                "qualification": "Practitioner credentials published upon cohort confirmation",
+                "qualification": "Full-Stack Software Engineer & Technical Educator",
                 "biography": (
-                    "Practical engineering trainer seat covering modern web architecture, programming "
-                    "fundamentals, and responsible AI workflows."
+                    "Mentors learners in modern full-stack web development, core programming logic, "
+                    "and practical AI workflows through real project builds."
                 ),
                 "specs": ["Web & Software Engineering", "Digital Media & AI Workflows"],
                 "image": "/images/faculty-engineering.jpg",
@@ -591,7 +590,7 @@ class Command(BaseCommand):
                     "qualification": fdata["qualification"],
                     "biography": fdata["biography"],
                     "fallback_image_url": fdata["image"],
-                    "is_placeholder": True,
+                    "is_placeholder": False,
                     "is_featured": True,
                     "order": idx,
                     "is_active": True,

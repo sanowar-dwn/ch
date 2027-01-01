@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 
-type ButtonVariant = "mint" | "black" | "outline" | "outline-dark";
+type ButtonVariant = "forest" | "aqua" | "mint" | "black" | "outline" | "outline-dark";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface BaseProps {
@@ -30,31 +30,35 @@ interface ButtonAsButton extends BaseProps {
 export type ButtonProps = ButtonAsLink | ButtonAsButton;
 
 const variantStyles: Record<ButtonVariant, string> = {
-  mint:
-    "bg-mint text-black border border-mint hover:bg-black hover:text-mint hover:border-black focus-visible:ring-2 focus-visible:ring-black",
+  forest:
+    "bg-forest text-white border border-forest hover:bg-forest-900 hover:border-forest-900 shadow-sm hover:shadow-brand focus-visible:ring-2 focus-visible:ring-teal",
   black:
-    "bg-black text-white border border-black hover:bg-ink-800 hover:border-ink-800 focus-visible:ring-2 focus-visible:ring-mint",
+    "bg-forest text-white border border-forest hover:bg-forest-900 hover:border-forest-900 shadow-sm hover:shadow-brand focus-visible:ring-2 focus-visible:ring-teal",
+  aqua:
+    "bg-aqua-pill text-forest-950 border border-aqua-pill hover:bg-[#7AF2E8] hover:border-[#7AF2E8] shadow-sm focus-visible:ring-2 focus-visible:ring-aqua",
+  mint:
+    "bg-aqua-pill text-forest-950 border border-aqua-pill hover:bg-[#7AF2E8] hover:border-[#7AF2E8] shadow-sm focus-visible:ring-2 focus-visible:ring-aqua",
   outline:
-    "bg-transparent text-black border border-black hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black",
+    "bg-white text-forest border-2 border-forest/20 hover:border-forest hover:bg-forest hover:text-white focus-visible:ring-2 focus-visible:ring-forest",
   "outline-dark":
-    "bg-transparent text-white border border-white/30 hover:border-mint hover:text-mint focus-visible:ring-2 focus-visible:ring-mint",
+    "bg-white/10 text-white border border-white/25 hover:border-aqua-pill hover:bg-aqua-pill hover:text-forest-950 focus-visible:ring-2 focus-visible:ring-aqua-pill",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-xs tracking-wide",
-  md: "px-6 py-3.5 text-sm tracking-wide",
-  lg: "px-7 py-4 text-sm tracking-wide",
+  sm: "px-4 py-2 text-xs",
+  md: "px-6 py-3 text-sm",
+  lg: "px-7 py-3.5 text-sm sm:text-[15px]",
 };
 
 export const Button: React.FC<ButtonProps> = ({
-  variant = "black",
+  variant = "forest",
   size = "md",
   arrow = "none",
   className = "",
   children,
   ...rest
 }) => {
-  const classes = `group inline-flex items-center justify-center gap-2.5 font-display font-medium transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const classes = `group inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold tracking-tight transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 
   const icon =
     arrow === "right" ? (

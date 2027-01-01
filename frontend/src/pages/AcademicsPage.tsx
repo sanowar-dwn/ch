@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { chApi, extractApiError } from "../services/api";
 import type {
   AcademicProgram,
@@ -10,6 +10,7 @@ import type {
 import { SEOHead } from "../components/common/SEOHead";
 import { DivisionEnquiryForm } from "../components/forms/DivisionEnquiryForm";
 import { Button } from "../components/ui/Button";
+import { CHWatermark } from "../components/ui/CHWatermark";
 import {
   EditorialErrorState,
   EditorialLoadingState,
@@ -59,25 +60,27 @@ export const AcademicsPage: React.FC = () => {
       />
 
       {/* Masthead */}
-      <section className="border-b border-black bg-white py-16 lg:py-24">
-        <div className="ch-container">
-          <div className="flex items-center gap-2.5 mb-6">
-            <span className="h-2 w-2 bg-mint" />
-            <span className="ch-index-label text-black">
-              Division 01 / Academic Education
-            </span>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      <section className="relative overflow-hidden border-b border-aqua-border/70 bg-brand-wash py-16 lg:py-24">
+        <CHWatermark
+          variant="light"
+          className="absolute right-8 top-8 w-80 sm:w-[440px]"
+        />
+        <div className="ch-container relative z-10 space-y-6">
+          <span className="ch-pill">
+            Division 01 · Academic Education
+          </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-8 space-y-5">
-              <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest leading-[1.02]">
-                Strong Basics From Primary Classes to A Levels.
+              <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tightest leading-[1.05]">
+                <span className="text-forest">Strong Foundations</span>{" "}
+                <span className="text-ink-900">From Primary to A Levels.</span>
               </h1>
               <p className="text-base sm:text-lg text-ink-600 max-w-2xl leading-relaxed">
-                We focus on clear understanding in Math and Science, and confident reading and writing in English and Bangla.
+                We focus on clear understanding in Mathematics and Science, and confident reading and writing in English and Bangla.
               </p>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
-              <Button to="#academic-enquiry" variant="mint" arrow="right">
+              <Button to="#academic-enquiry" variant="forest" size="lg" arrow="right">
                 Enquire for Academic Placement
               </Button>
             </div>
@@ -86,48 +89,51 @@ export const AcademicsPage: React.FC = () => {
       </section>
 
       {/* School Programs (Class 4–5, 6–8, 9–10) */}
-      <section className="py-20 lg:py-28 bg-white border-b border-ink-150">
+      <section className="py-20 lg:py-28 bg-white border-b border-aqua-border/70">
         <div className="ch-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-12">
-            <div className="lg:col-span-4">
-              <p className="ch-index-label mb-2">01 / School Programs</p>
-              <h2 className="font-display text-3xl font-semibold tracking-editorial">
-                Primary, Junior & Secondary
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end">
+            <div className="lg:col-span-5 space-y-3">
+              <span className="ch-pill-soft">School Programs</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-editorial">
+                <span className="text-forest">Primary, Junior</span>{" "}
+                <span className="text-ink-900">& Secondary</span>
               </h2>
             </div>
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-7">
               <p className="text-sm sm:text-base text-ink-600 max-w-2xl leading-relaxed">
                 Step-by-step classes from Class 4 to Class 10, helping students understand topics clearly instead of cramming.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-black">
-            {schoolPrograms.map((prog, idx) => (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
+            {schoolPrograms.map((prog) => (
               <Link
                 key={prog.id}
                 to={`/academics/${prog.slug}`}
-                className="group bg-white border-r border-b border-black flex flex-col justify-between hover:bg-ink-50 transition-colors"
+                className="group ch-card ch-card-hover overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-[16/10] overflow-hidden border-b border-black">
-                    <img
-                      src={prog.image_url}
-                      alt={prog.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover ch-editorial-image group-hover:scale-[1.03]"
-                    />
+                  <div className="p-2.5 pb-0">
+                    <div className="aspect-[16/10] overflow-hidden rounded-xl">
+                      <img
+                        src={prog.image_url}
+                        alt={prog.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover ch-brand-image"
+                      />
+                    </div>
                   </div>
-                  <div className="p-7 space-y-4">
-                    <div className="flex items-center justify-between font-mono text-xs">
-                      <span className="uppercase tracking-index text-ink-500">
-                        0{idx + 1} · {prog.tier_display}
+                  <div className="p-6 space-y-3.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-display text-xs font-bold uppercase tracking-wider text-teal">
+                        {prog.tier_display}
                       </span>
-                      <span className="px-2 py-0.5 border border-black text-black">
+                      <span className="rounded-full bg-aqua-pill px-3 py-0.5 font-display text-xs font-bold text-forest-950">
                         {prog.grade_label}
                       </span>
                     </div>
-                    <h3 className="font-display text-2xl font-semibold tracking-editorial">
+                    <h3 className="font-display text-2xl font-bold tracking-editorial text-ink-900 group-hover:text-forest transition-colors">
                       {prog.title}
                     </h3>
                     <p className="text-sm text-ink-600 leading-relaxed">
@@ -135,8 +141,8 @@ export const AcademicsPage: React.FC = () => {
                     </p>
                   </div>
                 </div>
-                <div className="px-7 py-4 border-t border-ink-150 flex items-center justify-between font-mono text-xs uppercase tracking-wider">
-                  <span>Program Syllabus</span>
+                <div className="px-6 py-4 border-t border-aqua-border/70 bg-aqua-mist/50 flex items-center justify-between font-display text-xs font-bold uppercase tracking-wider text-forest">
+                  <span>View Program Syllabus</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </div>
               </Link>
@@ -146,49 +152,54 @@ export const AcademicsPage: React.FC = () => {
       </section>
 
       {/* International Curriculum (IGCSE, O Levels, A Levels) */}
-      <section className="py-20 lg:py-28 bg-black text-white border-b border-ink-800">
-        <div className="ch-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-12">
-            <div className="lg:col-span-5">
-              <span className="ch-index-label-dark text-mint block mb-2">
-                02 / International Qualifications
-              </span>
-              <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-editorial text-white">
-                IGCSE, O Levels & A Levels
+      <section className="relative overflow-hidden py-20 lg:py-28 bg-forest-gradient text-white">
+        <CHWatermark
+          variant="dark"
+          className="absolute -right-12 top-10 w-96 opacity-40"
+        />
+        <div className="ch-container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end">
+            <div className="lg:col-span-6 space-y-3">
+              <span className="ch-pill">International Qualifications</span>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial text-white">
+                IGCSE, O Levels & <span className="text-aqua-pill">A Levels</span>
               </h2>
             </div>
-            <div className="lg:col-span-7 flex items-end">
-              <p className="text-sm sm:text-base text-ink-300 max-w-2xl leading-relaxed">
-                Clear syllabus lessons, problem-solving practice, and past-paper review for Cambridge and Edexcel students in Dhaka.
+            <div className="lg:col-span-6">
+              <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+                Clear syllabus lessons, problem-solving practice, and past-paper review for Cambridge and Pearson Edexcel students in Dhaka.
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-ink-800 border-y border-ink-800">
+          <div className="space-y-4">
             {internationalPrograms.map((prog) => (
               <Link
                 key={prog.id}
                 to={`/academics/${prog.slug}`}
-                className="group grid grid-cols-1 lg:grid-cols-12 gap-6 py-8 px-4 sm:px-6 hover:bg-ink-950 transition-colors items-center"
+                className="group grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8 hover:border-aqua-pill hover:bg-white/10 transition-all items-center"
               >
-                <div className="lg:col-span-3">
-                  <span className="font-mono text-xs text-mint uppercase tracking-index block">
+                <div className="lg:col-span-3 space-y-1">
+                  <span className="font-display text-xs text-aqua-pill font-bold uppercase tracking-wider block">
                     International Tier
                   </span>
-                  <h3 className="font-display text-3xl font-semibold text-white mt-1">
+                  <h3 className="font-display text-3xl font-extrabold text-white">
                     {prog.grade_label}
                   </h3>
                 </div>
                 <div className="lg:col-span-6 space-y-2">
-                  <p className="font-display text-lg font-medium text-ink-100">
-                    {prog.title} · <span className="text-ink-400 text-sm">{prog.curriculum_framework}</span>
+                  <p className="font-display text-lg font-semibold text-white">
+                    {prog.title}{" "}
+                    <span className="text-aqua-pill/80 text-sm font-medium">
+                      · {prog.curriculum_framework}
+                    </span>
                   </p>
-                  <p className="text-sm text-ink-300 leading-relaxed">
+                  <p className="text-sm text-white/75 leading-relaxed">
                     {prog.short_summary}
                   </p>
                 </div>
                 <div className="lg:col-span-3 flex lg:justify-end">
-                  <span className="inline-flex items-center gap-2 border border-ink-700 px-4 py-2.5 font-mono text-xs uppercase tracking-wider text-white group-hover:border-mint group-hover:text-mint transition-colors">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-aqua-pill px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-forest-950 group-hover:bg-white transition-colors">
                     <span>Explore {prog.grade_label}</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
@@ -199,37 +210,40 @@ export const AcademicsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Academic Subjects Specification Matrix */}
-      <section className="py-20 lg:py-28 bg-white border-b border-ink-150">
+      {/* Academic Subjects Specification Matrix (Inspired by Brand Subject Poster) */}
+      <section className="py-20 lg:py-28 bg-brand-wash border-b border-aqua-border/70">
         <div className="ch-container">
-          <div className="max-w-2xl mb-14 space-y-3">
-            <p className="ch-index-label">03 / Subject Disciplines</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
-              Core Academic Subjects
+          <div className="max-w-2xl mb-12 space-y-3">
+            <span className="ch-pill-soft">Subjects To Choose From</span>
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-editorial">
+              <span className="text-forest">Core Academic</span>{" "}
+              <span className="text-ink-900">Subjects</span>
             </h2>
             <p className="text-sm sm:text-base text-ink-600">
-              Six core subjects taught for clear understanding and strong writing.
+              Taught step-by-step for deep conceptual clarity, strong analytical writing, and confident exam performance.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink-200">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {subjects.map((subj) => (
               <div
                 key={subj.id}
-                className="border-r border-b border-ink-200 p-8 space-y-4 bg-white"
+                className="ch-card ch-card-hover p-7 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs px-2 py-0.5 bg-ink-50 border border-ink-200 text-black">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-aqua-soft border border-aqua-border px-3 py-1 font-display text-xs font-bold text-forest">
+                    <span className="h-2 w-2 rounded-full bg-teal" />
                     {subj.code || subj.slug.toUpperCase()}
                   </span>
-                  <span className="h-1.5 w-1.5 bg-mint" />
                 </div>
-                <h3 className="font-display text-2xl font-semibold">{subj.name}</h3>
-                <p className="text-sm text-black font-medium leading-relaxed">
+                <h3 className="font-display text-2xl font-bold text-ink-900">
+                  {subj.name}
+                </h3>
+                <p className="text-sm text-forest-900 font-medium leading-relaxed">
                   {subj.short_description}
                 </p>
                 {subj.overview && (
-                  <p className="text-xs text-ink-500 leading-relaxed border-t border-ink-100 pt-3">
+                  <p className="text-xs text-ink-500 leading-relaxed border-t border-aqua-border/70 pt-3">
                     {subj.overview}
                   </p>
                 )}
@@ -240,34 +254,51 @@ export const AcademicsPage: React.FC = () => {
       </section>
 
       {/* Teaching Approach & Academic Faculty Preview */}
-      <section className="py-20 bg-ink-50 border-b border-black">
-        <div className="ch-container grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="py-20 bg-white border-b border-aqua-border/70">
+        <div className="ch-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 space-y-5">
-            <p className="ch-index-label">04 / Teaching Style</p>
-            <h2 className="font-display text-3xl font-semibold tracking-editorial">
-              Understand First. Practice Second. Exam Prep Third.
+            <span className="ch-pill-soft">Teaching Methodology</span>
+            <h2 className="font-display text-3xl font-extrabold tracking-editorial">
+              <span className="text-forest">Understand First.</span>{" "}
+              <span className="text-ink-900">Practice Second. Exam Prep Third.</span>
             </h2>
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
               Every chapter starts with clear basics, moves into guided practice problems, and finishes with exam-style feedback.
             </p>
-            <Button to="/faculty?division=academic" variant="outline" size="sm" arrow="right">
-              Academic Faculty Seats
-            </Button>
+            <ul className="space-y-2.5 text-sm text-ink-700">
+              {[
+                "Concept-first explanations before formulas",
+                "Structured worksheets & past-paper drills",
+                "Regular diagnostic progress checks",
+              ].map((pt) => (
+                <li key={pt} className="flex items-center gap-2.5">
+                  <Check className="h-4 w-4 text-forest shrink-0 stroke-[2.75]" />
+                  <span className="font-medium">{pt}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="pt-2">
+              <Button to="/faculty?division=academic" variant="outline" size="sm" arrow="right">
+                Meet Academic Faculty
+              </Button>
+            </div>
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
             {faculty.slice(0, 3).map((f) => (
-              <div key={f.id} className="border border-black bg-white p-5 space-y-3">
-                <img
-                  src={f.photo_url}
-                  alt={f.name}
-                  loading="lazy"
-                  className="w-full aspect-[4/4.2] object-cover border border-ink-150 ch-editorial-image"
-                />
-                <p className="font-mono text-[10px] uppercase tracking-index text-ink-500">
+              <div key={f.id} className="group ch-card ch-card-hover p-4 space-y-3">
+                <div className="overflow-hidden rounded-xl bg-aqua-mist">
+                  <img
+                    src={f.photo_url}
+                    alt={f.name}
+                    loading="lazy"
+                    className="w-full aspect-[4/4.5] object-cover object-top ch-brand-image"
+                  />
+                </div>
+                <p className="font-display text-[11px] font-bold uppercase tracking-wider text-teal">
                   {f.subject_or_specialization}
                 </p>
-                <h3 className="font-display text-base font-semibold leading-snug">
+                <h3 className="font-display text-base font-bold leading-snug text-ink-900">
                   {f.name}
                 </h3>
                 <p className="text-xs text-ink-500">{f.designation}</p>
@@ -278,18 +309,19 @@ export const AcademicsPage: React.FC = () => {
       </section>
 
       {/* Embedded Academic Enquiry Form */}
-      <section id="academic-enquiry" className="py-20 lg:py-28 bg-white">
+      <section id="academic-enquiry" className="py-20 lg:py-28 bg-aqua-mist/70">
         <div className="ch-container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
-            <p className="ch-index-label">05 / Academic Admissions</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-editorial">
-              Request an Academic Consultation
+            <span className="ch-pill">Academic Admissions</span>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-editorial">
+              <span className="text-forest">Request an Academic</span>{" "}
+              <span className="text-ink-900">Consultation</span>
             </h2>
             <p className="text-sm text-ink-600 leading-relaxed">
               Submit your child's or your current class level and subject requirements. Our academic desk at Rasulpur R/A, Dhonia will follow up directly.
             </p>
           </div>
-          <div className="lg:col-span-8 border border-black p-6 sm:p-10">
+          <div className="lg:col-span-8 rounded-3xl border border-aqua-border bg-white p-6 sm:p-10 shadow-brand-lg">
             <DivisionEnquiryForm
               initialDivision="academic"
               sourcePage="/academics"

@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { chApi, extractApiError } from "../services/api";
 import type { FacultyMember, Specialization } from "../types/api";
 import { SEOHead } from "../components/common/SEOHead";
+import { CHWatermark } from "../components/ui/CHWatermark";
 import {
   EditorialErrorState,
   EditorialLoadingState,
@@ -85,23 +86,25 @@ export const FacultyPage: React.FC = () => {
       />
 
       {/* Masthead */}
-      <section className="border-b border-black bg-white py-16 lg:py-24">
-        <div className="ch-container space-y-6">
-          <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 bg-mint" />
-            <span className="ch-index-label text-black">
-              Academic Teachers & IT Trainers
-            </span>
-          </div>
+      <section className="relative overflow-hidden border-b border-aqua-border/70 bg-brand-wash py-16 lg:py-24">
+        <CHWatermark
+          variant="light"
+          className="absolute right-8 top-8 w-80 sm:w-[420px]"
+        />
+        <div className="ch-container relative z-10 space-y-6">
+          <span className="ch-pill">
+            Academic Teachers & IT Trainers
+          </span>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
-              <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-tightest">
-                Faculty & Trainers
+              <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tightest">
+                <span className="text-forest">Faculty &</span>{" "}
+                <span className="text-ink-900">Trainers</span>
               </h1>
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm sm:text-base text-ink-600 leading-relaxed">
-                Teachers for school classes, IGCSE, O/A Levels, and IT training. Full profiles and photos will be added here as they are confirmed.
+                Meet our dedicated educators for school classes, IGCSE, and O/A Levels alongside the practitioners leading our practical IT Training studios in Dhaka.
               </p>
             </div>
           </div>
@@ -109,7 +112,7 @@ export const FacultyPage: React.FC = () => {
       </section>
 
       {/* Filter Bar */}
-      <section className="border-b border-black bg-ink-50 py-6">
+      <section className="border-b border-aqua-border/70 bg-aqua-mist/70 py-6">
         <div className="ch-container space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Division Tabs */}
@@ -131,10 +134,10 @@ export const FacultyPage: React.FC = () => {
                       setSearchParams({ division: tab.key });
                     }
                   }}
-                  className={`px-4 py-2.5 font-mono text-xs uppercase tracking-wider border transition-colors ${
+                  className={`rounded-full px-4 py-2 font-display text-xs font-semibold transition-all ${
                     divisionFilter === tab.key
-                      ? "border-black bg-black text-white"
-                      : "border-ink-200 bg-white text-ink-600 hover:border-black"
+                      ? "bg-forest text-white shadow-sm"
+                      : "border border-aqua-border bg-white text-ink-600 hover:border-forest hover:text-forest"
                   }`}
                 >
                   {tab.label}
@@ -144,29 +147,29 @@ export const FacultyPage: React.FC = () => {
 
             {/* Search */}
             <div className="relative w-full lg:w-80">
-              <Search className="h-4 w-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="h-4 w-4 text-teal absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search subject or specialization..."
-                className="w-full border border-ink-300 bg-white pl-10 pr-4 py-2.5 text-xs text-black placeholder:text-ink-400 focus:border-black focus:outline-none"
+                className="w-full rounded-full border border-aqua-border bg-white pl-10 pr-4 py-2.5 text-xs text-ink-900 placeholder:text-ink-400 focus:border-teal focus:ring-2 focus:ring-aqua-pill/50 focus:outline-none transition-all"
               />
             </div>
           </div>
 
           {/* Subject / Specialization Pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-ink-200">
-            <span className="font-mono text-[10.5px] uppercase tracking-index text-ink-500 mr-2">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-aqua-border/70">
+            <span className="font-display text-xs font-bold uppercase tracking-wider text-forest mr-2">
               Specialization:
             </span>
             <button
               type="button"
               onClick={() => setSpecFilter("all")}
-              className={`px-3 py-1 font-mono text-[11px] border transition-colors ${
+              className={`rounded-full px-3.5 py-1 font-display text-xs font-semibold transition-all ${
                 specFilter === "all"
-                  ? "border-black bg-mint text-black font-medium"
-                  : "border-ink-200 bg-white text-ink-600 hover:border-black"
+                  ? "bg-aqua-pill text-forest-950 shadow-sm"
+                  : "border border-aqua-border bg-white text-ink-600 hover:border-teal hover:text-forest"
               }`}
             >
               All Subjects
@@ -176,10 +179,10 @@ export const FacultyPage: React.FC = () => {
                 key={sp.id}
                 type="button"
                 onClick={() => setSpecFilter(sp.slug)}
-                className={`px-3 py-1 font-mono text-[11px] border transition-colors ${
+                className={`rounded-full px-3.5 py-1 font-display text-xs font-semibold transition-all ${
                   specFilter === sp.slug
-                    ? "border-black bg-mint text-black font-medium"
-                    : "border-ink-200 bg-white text-ink-600 hover:border-black"
+                    ? "bg-aqua-pill text-forest-950 shadow-sm"
+                    : "border border-aqua-border bg-white text-ink-600 hover:border-teal hover:text-forest"
                 }`}
               >
                 {sp.name}
@@ -193,8 +196,8 @@ export const FacultyPage: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="ch-container">
           {filteredMembers.length === 0 ? (
-            <div className="border border-ink-200 bg-ink-50 p-12 text-center space-y-3">
-              <p className="font-display text-xl font-semibold">
+            <div className="rounded-3xl border border-aqua-border bg-aqua-mist p-12 text-center space-y-3">
+              <p className="font-display text-xl font-bold text-ink-900">
                 No matching faculty or trainer profiles found
               </p>
               <p className="text-sm text-ink-500">
@@ -206,39 +209,36 @@ export const FacultyPage: React.FC = () => {
               {filteredMembers.map((member) => (
                 <article
                   key={member.id}
-                  className="border border-black bg-white flex flex-col justify-between"
+                  className="group ch-card ch-card-hover overflow-hidden flex flex-col justify-between"
                 >
                   <div>
-                    <div className="aspect-[4/3.6] overflow-hidden border-b border-black bg-ink-100 relative">
-                      <img
-                        src={member.photo_url}
-                        alt={member.name}
-                        loading="lazy"
-                        className="h-full w-full object-cover ch-editorial-image"
-                      />
-                      <span className="absolute top-3 left-3 bg-black text-white px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider">
-                        {member.profile_type_display}
-                      </span>
-                      {member.is_placeholder && (
-                        <span className="absolute bottom-3 right-3 bg-white/95 border border-black text-black px-2 py-0.5 font-mono text-[10px]">
-                          Departmental CMS Seat
+                    <div className="p-2.5 pb-0">
+                      <div className="aspect-[4/4.3] overflow-hidden rounded-xl bg-aqua-mist relative">
+                        <img
+                          src={member.photo_url}
+                          alt={member.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top ch-brand-image"
+                        />
+                        <span className="absolute top-3 left-3 rounded-full bg-forest/90 backdrop-blur-sm text-white px-3 py-1 font-display text-[10.5px] font-semibold uppercase tracking-wider">
+                          {member.profile_type_display}
                         </span>
-                      )}
+                      </div>
                     </div>
 
-                    <div className="p-7 space-y-3">
-                      <p className="font-mono text-[11px] uppercase tracking-index text-ink-500">
+                    <div className="p-6 space-y-2.5">
+                      <p className="font-display text-xs font-bold uppercase tracking-wider text-teal">
                         {member.subject_or_specialization}
                       </p>
-                      <h2 className="font-display text-2xl font-semibold leading-snug">
+                      <h2 className="font-display text-2xl font-bold leading-snug text-ink-900">
                         {member.name}
                       </h2>
-                      <p className="text-xs font-medium text-ink-700">
+                      <p className="text-xs font-semibold text-forest">
                         {member.designation}
                       </p>
                       {member.qualification && (
-                        <p className="text-xs text-ink-500 border-t border-ink-150 pt-3">
-                          <span className="font-mono uppercase text-[10px] text-ink-400 block mb-0.5">
+                        <p className="text-xs text-ink-500 border-t border-aqua-border/70 pt-3">
+                          <span className="font-display font-bold uppercase text-[10px] text-ink-400 block mb-0.5">
                             Credentials
                           </span>
                           {member.qualification}
@@ -252,15 +252,15 @@ export const FacultyPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="px-7 py-3.5 bg-ink-50 border-t border-black flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-black">
+                  <div className="px-6 py-3.5 bg-aqua-mist/70 border-t border-aqua-border/70 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-display text-xs font-bold text-forest">
                       {member.division_display}
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {member.specializations.map((sp) => (
                         <span
                           key={sp.id}
-                          className="font-mono text-[10px] px-2 py-0.5 border border-ink-200 bg-white text-ink-600"
+                          className="rounded-full px-2.5 py-0.5 border border-aqua-border bg-white font-display text-[10.5px] font-medium text-ink-700"
                         >
                           {sp.name}
                         </span>

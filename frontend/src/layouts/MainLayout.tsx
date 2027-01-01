@@ -18,10 +18,10 @@ export const MainLayout: React.FC = () => {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-black overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-white text-ink-900 overflow-x-clip">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-mint focus:text-black focus:px-4 focus:py-2 focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-aqua-pill focus:text-forest-950 focus:px-5 focus:py-2.5 focus:font-display focus:font-semibold focus:shadow-brand"
       >
         Skip to main content
       </a>

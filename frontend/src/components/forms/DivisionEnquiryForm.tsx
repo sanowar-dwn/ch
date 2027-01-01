@@ -139,42 +139,44 @@ export const DivisionEnquiryForm: React.FC<DivisionEnquiryFormProps> = ({
   };
 
   const inputClass = darkSurface
-    ? "w-full border border-ink-700 bg-ink-950 px-4 py-3 text-sm text-white placeholder:text-ink-500 focus:border-mint focus:outline-none transition-colors"
-    : "w-full border border-ink-200 bg-white px-4 py-3 text-sm text-black placeholder:text-ink-400 focus:border-black focus:outline-none transition-colors";
+    ? "w-full rounded-xl border border-white/15 bg-forest-950/90 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-aqua-pill focus:ring-2 focus:ring-aqua-pill/25 focus:outline-none transition-all"
+    : "w-full rounded-xl border border-ink-200 bg-aqua-mist/40 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:bg-white focus:border-teal focus:ring-2 focus:ring-aqua-pill/50 focus:outline-none transition-all";
 
   const labelClass = darkSurface
-    ? "block font-mono text-[11px] uppercase tracking-index text-ink-300 mb-2"
-    : "block font-mono text-[11px] uppercase tracking-index text-ink-600 mb-2";
+    ? "block font-display text-xs font-semibold text-aqua-pill mb-2"
+    : "block font-display text-xs font-semibold text-forest mb-2";
 
   if (receipt) {
     return (
       <div
-        className={`border p-8 sm:p-10 space-y-6 ${
+        className={`rounded-2xl border p-8 sm:p-10 space-y-6 ${
           darkSurface
-            ? "border-mint/50 bg-ink-950 text-white"
-            : "border-black bg-ink-50 text-black"
+            ? "border-aqua-pill/40 bg-forest-950/90 text-white"
+            : "border-aqua-border bg-aqua-mist text-ink-900"
         }`}
       >
-        <div className="flex items-center gap-3">
-          <CheckCircle2 className="h-6 w-6 text-mint shrink-0" />
-          <span className="font-mono text-xs uppercase tracking-index text-ink-400">
-            Enquiry Logged · Reference {receipt.reference_code}
+        <div className="flex flex-wrap items-center gap-3">
+          <CheckCircle2 className={`h-6 w-6 shrink-0 ${darkSurface ? "text-aqua-pill" : "text-teal"}`} />
+          <span className="ch-pill">
+            Enquiry Logged · Ref {receipt.reference_code}
           </span>
         </div>
-        <h3 className="font-display text-2xl sm:text-3xl font-semibold">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold">
           Thank you. We have received your enquiry.
         </h3>
-        <p className={darkSurface ? "text-sm text-ink-300" : "text-sm text-ink-600"}>
+        <p className={darkSurface ? "text-sm text-white/80" : "text-sm text-ink-600"}>
           {receipt.message}
         </p>
         <div
-          className={`border p-4 text-xs font-mono space-y-1.5 ${
-            darkSurface ? "border-ink-800 bg-black" : "border-ink-200 bg-white"
+          className={`rounded-xl border p-4 text-xs space-y-1.5 ${
+            darkSurface
+              ? "border-white/15 bg-forest-900/70 text-white/85"
+              : "border-aqua-border bg-white text-ink-700"
           }`}
         >
-          <p>REFERENCE CODE: {receipt.reference_code}</p>
-          <p>SELECTED PATHWAY: {receipt.desired_program}</p>
-          <p>CAMPUS DESK: RASULPUR R/A, DHONIA, DHAKA</p>
+          <p><strong className="font-semibold">Reference Code:</strong> {receipt.reference_code}</p>
+          <p><strong className="font-semibold">Selected Pathway:</strong> {receipt.desired_program}</p>
+          <p><strong className="font-semibold">Campus Desk:</strong> Rasulpur R/A, Dhonia, Dhaka</p>
         </div>
         <Button
           onClick={() => {
@@ -194,37 +196,47 @@ export const DivisionEnquiryForm: React.FC<DivisionEnquiryFormProps> = ({
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {/* Division Switcher */}
       <div>
-        <span className={labelClass}>01 / Select Educational Division *</span>
-        <div className="grid grid-cols-2 border border-black">
+        <span className={labelClass}>Select Educational Division *</span>
+        <div
+          className={`grid grid-cols-2 gap-2 rounded-2xl p-1.5 border ${
+            darkSurface
+              ? "border-white/15 bg-forest-950/80"
+              : "border-aqua-border bg-aqua-mist"
+          }`}
+        >
           <button
             type="button"
             onClick={() => setDivision("academic")}
-            className={`py-3.5 px-4 text-left font-display text-sm font-medium transition-colors ${
+            className={`rounded-xl py-3 px-4 text-left font-display text-sm font-semibold transition-all ${
               division === "academic"
-                ? "bg-mint text-black"
+                ? darkSurface
+                  ? "bg-aqua-pill text-forest-950 shadow-sm"
+                  : "bg-forest text-white shadow-sm"
                 : darkSurface
-                ? "bg-ink-900 text-ink-300 hover:text-white"
-                : "bg-white text-ink-500 hover:text-black"
+                ? "text-white/70 hover:text-white hover:bg-white/5"
+                : "text-ink-600 hover:text-forest hover:bg-white/70"
             }`}
           >
-            <span className="block font-mono text-[10px] uppercase tracking-index opacity-75">
-              Division 01
+            <span className="block text-[10px] uppercase tracking-wider opacity-75">
+              Class 4–10 · IGCSE · O/A Levels
             </span>
             Academic Education
           </button>
           <button
             type="button"
             onClick={() => setDivision("creative_it")}
-            className={`py-3.5 px-4 text-left font-display text-sm font-medium border-l border-black transition-colors ${
+            className={`rounded-xl py-3 px-4 text-left font-display text-sm font-semibold transition-all ${
               division === "creative_it"
-                ? "bg-mint text-black"
+                ? darkSurface
+                  ? "bg-aqua-pill text-forest-950 shadow-sm"
+                  : "bg-forest text-white shadow-sm"
                 : darkSurface
-                ? "bg-ink-900 text-ink-300 hover:text-white"
-                : "bg-white text-ink-500 hover:text-black"
+                ? "text-white/70 hover:text-white hover:bg-white/5"
+                : "text-ink-600 hover:text-forest hover:bg-white/70"
             }`}
           >
-            <span className="block font-mono text-[10px] uppercase tracking-index opacity-75">
-              Division 02
+            <span className="block text-[10px] uppercase tracking-wider opacity-75">
+              Design · Web · Coding · AI
             </span>
             IT Training
           </button>
@@ -412,21 +424,27 @@ export const DivisionEnquiryForm: React.FC<DivisionEnquiryFormProps> = ({
       )}
 
       {errorMsg && (
-        <div className="flex items-start gap-2.5 border border-black bg-mint/15 px-4 py-3 text-xs text-black">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-          <span className={darkSurface ? "text-white" : "text-black"}>{errorMsg}</span>
+        <div
+          className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs ${
+            darkSurface
+              ? "border-aqua-pill/50 bg-aqua-pill/10 text-white"
+              : "border-forest/30 bg-aqua-soft text-forest-900"
+          }`}
+        >
+          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-teal" />
+          <span>{errorMsg}</span>
         </div>
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-        <p className={`text-xs ${darkSurface ? "text-ink-400" : "text-ink-500"}`}>
+        <p className={`text-xs leading-relaxed ${darkSurface ? "text-white/70" : "text-ink-500"}`}>
           {division === "creative_it"
             ? "IT Training enquiries register early interest; cohorts open upon official institutional confirmation."
             : "Our admissions desk at Rasulpur R/A, Dhonia responds to schedule an academic consultation."}
         </p>
         <Button
           type="submit"
-          variant="mint"
+          variant={darkSurface ? "aqua" : "forest"}
           size="lg"
           arrow="up-right"
           disabled={submitting}
